@@ -525,3 +525,68 @@ textarea:focus-visible {
     top: 16px;
   }
 }
+
+.image-pick {
+  display: grid;
+  gap: 10px;
+}
+
+.image-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.image-preview figure {
+  margin: 0;
+  padding: 0;
+}
+
+.image-preview img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.image-preview figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.install-hint {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.install-hint p {
+  margin: 0 0 10px;
+}
+
+.install-hint .actions {
+  margin-top: 8px;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  min-height: 48px;
+  padding: 8px 0;
+}
+
+.status.busy {
+  color: var(--draft);
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: 8px;
+  padding-top: 8px;
+  background: linear-gradient(to bottom, transparent, var(--surface) 12px);
+}

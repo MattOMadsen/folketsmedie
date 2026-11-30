@@ -128,4 +128,13 @@ window.FMGit = {
     const cur = await this.getJson(path, null);
     return this.putJson(path, data, cur.sha, message);
   },
+
+  async listWorkflowRuns({ perPage = 5, event } = {}) {
+    const q = new URLSearchParams({
+      per_page: String(perPage),
+      branch: this.branch,
+    });
+    if (event) q.set('event', event);
+    return this.api(`/actions/runs?${q.toString()}`);
+  },
 };
