@@ -1,15 +1,15 @@
 {
   "name": "Folkets Medie",
   "short_name": "FM",
-  "description": "Nyheder, artikler og dokumentar fra Folkets Medie.",
+  "description": "Nyheder, artikler og dokumentarfilm fra Folkets Medie.",
   "lang": "da",
   "dir": "ltr",
   "id": "/folketsmedie/",
   "start_url": "/folketsmedie/",
   "scope": "/folketsmedie/",
   "display": "standalone",
-  "background_color": "#0a0b0c",
-  "theme_color": "#0a0b0c",
+  "background_color": "#f7f4f1",
+  "theme_color": "#f7f4f1",
   "icons": [
     {
       "src": "/folketsmedie/icons/icon-192.png",
