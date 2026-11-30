@@ -98,6 +98,7 @@ const desc = (description || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   <body>
     <div class="site-top">
     <HouseSwitch current="fm" />
+    </div>
     <header class="site-header">
       <div class="site-header__inner">
         <a class="logo" href={base}>
@@ -120,7 +121,6 @@ const desc = (description || '').replace(/\s+/g, ' ').trim().slice(0, 300);
         <SearchBox id="nav-q" compact />
       </div>
     </header>
-    </div>
 
     <main class="site-main">
       <slot />
@@ -139,5 +139,22 @@ const desc = (description || '').replace(/\s+/g, ' ').trim().slice(0, 300);
         </p>
       </div>
     </footer>
+
+    <script is:inline>
+      (function () {
+        function syncHeaderSearch() {
+          var scrolled = window.scrollY > 16;
+          document.querySelectorAll(".site-header").forEach(function (el) {
+            el.classList.toggle("is-scrolled", scrolled);
+          });
+        }
+        if (!window.__fmHeaderScroll) {
+          window.__fmHeaderScroll = true;
+          window.addEventListener("scroll", syncHeaderSearch, { passive: true });
+          document.addEventListener("astro:page-load", syncHeaderSearch);
+        }
+        syncHeaderSearch();
+      })();
+    </script>
   </body>
 </html>
