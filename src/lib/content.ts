@@ -1,6 +1,7 @@
 import exportData from '../../data/export.json';
 import manualData from '../../data/manual.json';
 import { mergeManualArticles, type ManualFile } from './mergeManual';
+import { parseCopenhagen } from './copenhagenDate';
 
 export type Article = {
   id: number;
@@ -64,14 +65,14 @@ const docSlugs = new Set(data.videos.map((v) => v.slug));
 
 /** Artikler med fremtidig dato vises først, når build-tid er passeret. */
 export function isPublished(date: string, now = Date.now()): boolean {
-  const t = new Date(String(date).replace(' ', 'T')).getTime();
+  const t = parseCopenhagen(date);
   return Number.isFinite(t) && t <= now;
 }
 
 export function getArticles(): Article[] {
   return [...data.articles]
     .filter((a) => isPublished(a.date))
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .sort((a, b) => parseCopenhagen(b.date) - parseCopenhagen(a.date));
 }
 
 export function getArticle(slug: string): Article | undefined {
