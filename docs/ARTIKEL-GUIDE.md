@@ -10,7 +10,7 @@ Mål: artikler der lyder som **Folkets Medie** — skarpe, kildenære, fra folke
 ## 0. Stående regler (Matt)
 
 1. **Research før skrivning.** Slå datoer, citater og myndighedstekster efter. Skriv ikke noget, der ikke kan belægges. Ingen opdigtede «stadig» eller «på én gang».
-2. **Kladde i chatten først.** Matt læser og godkender. Ingen udgivelse, ingen tidsplan, før han siger ja.
+2. **Kladde i chatten først.** Matt læser og godkender. Ingen udgivelse, ingen tidsplan, før han siger ja. Kladden sendes altid sammen med det faktiske featured-billede, ikke kun en beskrivelse (Matt, 30. nov. 2026).
 3. **Når han siger hvordan det skal være:** skriv det ned her og i `AGENTS.md`. Glem det ikke næste gang.
 4. **Intet udgivet må fjernes (Matt, 12. sep. 2026).** En Clancy-deploy kørte `rsync --delete` fra en `export.json`, der manglede to allerede-live artikler. Forsiden faldt fra 441 til 439. Ilhan Omar og Storbritannien-artiklerne virkede stadig som direkte HTML-URL, men var væk fra listen. Det må ikke ske igen.
    - Blind `rsync --delete` uden først at kopiere manglende live-filer ind i `dist/` er forbudt.
@@ -187,6 +187,7 @@ Ved flere kilder:
 ## 6. Billeder
 
 ### Featured (forside + artikel-top + SoMe)
+- **Kladde og billede hører sammen (Matt, 30. nov. 2026).** Når kladden sendes til Matt, skal det faktiske featured-billede med — ikke kun en beskrivelse eller et billedforslag.
 - Fil under: `public/media/featured/`
 - Filnavn: kort, dansk-slug-agtigt, `kebab-case.jpg` (eller `.png`)
 - Anbefalet: **16:9**, ca. 1200×630 eller 1280×720 (godt til Open Graph)
@@ -310,6 +311,7 @@ Artiklen skal lyde, som om den er skrevet på dansk — ikke som en ordret overs
 - [ ] Titel, slug, excerpt, dato  
 - [ ] HTML med `wp-block-*` klasser (valgfrit men konsistent)  
 - [ ] Kilder (X + primær/alternativ) + kildelinje  
+- [ ] Featured-billede vist sammen med kladden (selve filen, ikke kun en beskrivelse)
 - [ ] Featured-billede lokalt + absolut URL  
 - [ ] Inline-billeder med `/folketsmedie/media/...`  
 - [ ] X-embed hvis historien kommer fra X  
