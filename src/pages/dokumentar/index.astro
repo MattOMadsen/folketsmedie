@@ -6,9 +6,9 @@ const videos = getVideos();
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Dokumentar" description="Dokumentarfilm fra Folkets Medie" current="dokumentar">
+<BaseLayout title="Dokumentarfilm" description="Dokumentarfilm fra Folkets Medie" current="dokumentar">
   <header class="page-intro">
-    <h1>Dokumentar film</h1>
+    <h1>Dokumentarfilm</h1>
     <p>
       {videos.length} film · afspilles fra Rumble, Bitchute, YouTube m.fl.
     </p>
@@ -29,7 +29,7 @@ const base = import.meta.env.BASE_URL;
               {v.episode_count && v.episode_count > 1 ? (
                 <p class="card__date">{v.episode_count} dele</p>
               ) : (
-                <p class="card__date">Dokumentar</p>
+                <p class="card__date">Dokumentarfilm</p>
               )}
             </div>
           </a>
