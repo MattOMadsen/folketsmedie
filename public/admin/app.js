@@ -129,6 +129,7 @@
 
   const state = {
     token: '',
+    deferredInstall: null,
     repo: 'MattOMadsen/folketsmedie',
     branch: 'main',
     house: houseFromHash(),
@@ -730,10 +731,12 @@
   function loginHtml() {
     return `
       <div class="login-box card">
-        <h1>Admin</h1>
-        <p>Folkets Medie, Politiske skandaler og Skattejægeren. Nøglen gemmes kun i denne browser. Intet går live, før du trykker Udgiv.</p>
+        <h1>FM Admin</h1>
+        <p>Folkets Medie, Politiske skandaler og Skattejægeren. Nøglen gemmes kun i denne browser. En kladde kommer ikke på sitet. Udgiv sender indholdet til GitHub, og sitet bygges bagefter.</p>
+        ${installHintHtml()}
         <label for="tok">GitHub-nøgle</label>
         <input id="tok" type="password" autocomplete="off" placeholder="ghp_…" value="${esc(state.demo ? '' : state.token)}">
+        <p class="hint">Brug en GitHub-nøgle med ret til at skrive i repoet og læse Actions (classic: repo).</p>
         <details class="more">
           <summary>Flere indstillinger</summary>
           <label for="repo">Repo</label>
@@ -750,6 +753,7 @@
   }
 
   function bindLogin() {
+    bindInstall();
     document.getElementById('login')?.addEventListener('click', async () => {
       state.demo = false;
       state.token = document.getElementById('tok').value.trim();
@@ -805,12 +809,14 @@
           <p class="visits-num">${formatCount(state.visits.total)} ${ex}</p>
         </section>
         ${note}
+        ${installHintHtml()}
         <div id="admin-main"></div>
         <div id="admin-status" class="status ${state.statusKind}">${esc(state.status)}</div>
       </div>`;
   }
 
   function bindShell() {
+    bindInstall();
     const menuBtn = document.getElementById('menu-btn');
     const menu = document.getElementById('main-menu');
     menuBtn?.addEventListener('click', () => {
@@ -961,15 +967,19 @@
           <div class="actions">
             <button class="btn" id="ai-write" type="button">Skriv kladde</button>
           </div>
-          <label for="a-image">Billede</label>
-          <input id="a-image" type="file" accept="image/jpeg,image/png,image/webp">
-          <p class="hint">${a.featured_image_local || a.featured_image ? 'Billede er sat.' : 'Intet billede endnu.'}</p>
+          <div class="image-pick">
+            <label for="a-image">Billede</label>
+            <div class="image-preview" id="image-preview">${imagePreviewHtml(a)}</div>
+            <input id="a-image" type="file" accept="image/jpeg,image/png,image/webp">
+            <p class="hint" id="image-hint">${a.featured_image_local || a.featured_image ? 'Nuværende billede vises til venstre. Vælg et nyt for at se det til højre.' : 'Intet billede endnu. Vælg et billede, og tryk Gem billede.'}</p>
+          </div>
           <div class="actions sticky-actions">
+            <button class="btn" id="save-image" type="button">Gem billede</button>
             <button class="btn secondary" id="save-draft" type="button">Gem kladde</button>
             <button class="btn" id="publish" type="button">Udgiv</button>
             <button class="btn secondary" id="hide" type="button">Skjul</button>
           </div>
-          <p class="hint">Kladde kommer ikke på forsiden. Udgiv kun når du har læst teksten.</p>
+          <p class="hint">Gem billede skifter kun billedet på en artikel, der allerede er ude. Kladde kommer ikke på forsiden. Udgiv kun når du har læst teksten.</p>
         </div>
       </div>`;
   }
@@ -1024,6 +1034,8 @@
     document.getElementById('a-content')?.addEventListener('input', refreshPreview);
     refreshPreview();
     document.getElementById('ai-write')?.addEventListener('click', runAi);
+    document.getElementById('a-image')?.addEventListener('change', onImagePicked);
+    document.getElementById('save-image')?.addEventListener('click', () => saveArticle(state.article.status || 'published', { imageOnly: true }));
     document.getElementById('save-draft')?.addEventListener('click', () => saveArticle('draft'));
     document.getElementById('publish')?.addEventListener('click', () => saveArticle('published'));
     document.getElementById('hide')?.addEventListener('click', () => saveArticle('hidden'));
@@ -1114,20 +1126,201 @@
     }, 8000);
   }
 
-  async function saveArticle(status) {
+  function imagePreviewHtml(a) {
+    const current = articleImage(a);
+    const cur = current
+      ? `<figure><img id="img-current" src="${esc(current)}" alt=""><figcaption>Nu</figcaption></figure>`
+      : `<figure><span class="thumb-fallback" id="img-current" aria-hidden="true"></span><figcaption>Intet billede</figcaption></figure>`;
+    return `${cur}<figure class="is-hidden" id="img-next-wrap"><img id="img-next" alt=""><figcaption>Nyt</figcaption></figure>`;
+  }
+
+  function onImagePicked() {
+    const input = document.getElementById('a-image');
+    const file = input?.files?.[0];
+    const wrap = document.getElementById('img-next-wrap');
+    const img = document.getElementById('img-next');
+    const hint = document.getElementById('image-hint');
+    if (!file || !wrap || !img) return;
+    const url = URL.createObjectURL(file);
+    img.src = url;
+    wrap.classList.remove('is-hidden');
+    if (hint) hint.textContent = 'Nyt billede er klar. Tryk Gem billede for at lægge det på artiklen, uden at udgive teksten forfra.';
+  }
+
+  function applyFeaturedImageToContent(html, publicSrc, alt) {
+    const src = String(publicSrc || '');
+    const altText = esc(alt || '');
+    const figure = `<figure class="wp-block-image size-large">\n<img src="${src}" alt="${altText}" loading="eager" />\n</figure>`;
+    const raw = String(html || '');
+    if (!raw.trim()) return `${figure}\n`;
+    let replaced = false;
+    const next = raw.replace(/<img\b([^>]*?)\bsrc=(["'])([^"']+)\2([^>]*)>/gi, (match, pre, quote, old, post, offset) => {
+      if (replaced) return match;
+      const featured = /media\/featured\//i.test(old);
+      if (featured || offset < 900) {
+        replaced = true;
+        return `<img${pre}src=${quote}${src}${quote}${post}>`;
+      }
+      return match;
+    });
+    if (replaced) return next;
+    return `${figure}\n\n${raw}`;
+  }
+
+  function featuredPublicSrc(rel) {
+    const path = String(rel || '').replace(/^\//, '');
+    return `${base.replace(/\/$/, '')}/${path}`;
+  }
+
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function workflowIsOurs(run) {
+    const path = String(run.path || '');
+    const name = String(run.name || '');
+    return path.includes('deploy-pages.yml') || /Udgiv til GitHub Pages/i.test(name);
+  }
+
+  async function liveHasChange({ slug, imagePath }) {
+    const url = `${base.replace(/\/$/, '')}/artikel/${slug}/`;
+    try {
+      const res = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return false;
+      const html = await res.text();
+      if (!imagePath) return true;
+      const name = String(imagePath).split('/').pop();
+      return Boolean(name) && html.includes(name);
+    } catch {
+      return false;
+    }
+  }
+
+  async function waitForDeploy({ slug, imagePath, since }) {
+    const started = since || new Date().toISOString();
+    setStatus('Gemt på GitHub. Venter på at sitet bygges…', 'busy');
+    let sawRun = false;
+    for (let i = 0; i < 48; i += 1) {
+      await sleep(5000);
+      try {
+        const data = await FMGit.listWorkflowRuns({ perPage: 8 });
+        const runs = data.workflow_runs || [];
+        const run = runs.find((r) => workflowIsOurs(r) && String(r.created_at || '') >= started);
+        if (run) {
+          sawRun = true;
+          if (run.status !== 'completed') {
+            setStatus('Bygger sitet… Vent venligst.', 'busy');
+            continue;
+          }
+          if (run.conclusion !== 'success') {
+            setStatus('Bygget fejlede. Intet er ændret på sitet.', 'err');
+            return false;
+          }
+          if (await liveHasChange({ slug, imagePath })) {
+            setStatus('Live. Ændringen er ude på sitet.', 'ok');
+            return true;
+          }
+          setStatus('Bygget er færdigt. Venter på at sitet viser ændringen…', 'busy');
+          continue;
+        }
+        if (await liveHasChange({ slug, imagePath })) {
+          setStatus('Live. Ændringen er ude på sitet.', 'ok');
+          return true;
+        }
+        setStatus(
+          sawRun ? 'Venter på at sitet viser ændringen…' : 'Gemt på GitHub. Venter på at byggeriet starter…',
+          'busy'
+        );
+      } catch {
+        if (await liveHasChange({ slug, imagePath })) {
+          setStatus('Live. Ændringen er ude på sitet.', 'ok');
+          return true;
+        }
+        setStatus('Gemt på GitHub. Kunne ikke læse byggeriet endnu. Tjekker igen…', 'busy');
+      }
+    }
+    setStatus('Gemt på GitHub, men sitet er ikke slået igennem endnu. Prøv at opdatere siden om et par minutter.', 'err');
+    return false;
+  }
+
+  const INSTALL_HIDE_KEY = 'fm-admin-install-hide';
+
+  function isStandaloneApp() {
+    const nav = window.navigator;
+    if (nav.standalone === true) return true;
+    try {
+      return window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches;
+    } catch {
+      return false;
+    }
+  }
+
+  function installHintHtml() {
+    if (isStandaloneApp() || sessionStorage.getItem(INSTALL_HIDE_KEY) === '1') return '';
+    return `<div class="install-hint" id="install-hint">
+      <p>Læg FM Admin på hjemmeskærmen, så den virker som en app med eget ikon.</p>
+      <p class="hint">På Fairphone med /e/OS: åbn menuen øverst til højre i browseren og vælg Føj til hjemmeskærm.</p>
+      <div class="actions">
+        <button class="btn" id="install-btn" type="button">Føj til hjemmeskærm</button>
+        <button class="btn secondary" id="install-dismiss" type="button">Ikke nu</button>
+      </div>
+    </div>`;
+  }
+
+  function bindInstall() {
+    const box = document.getElementById('install-hint');
+    if (!box) return;
+    document.getElementById('install-dismiss')?.addEventListener('click', () => {
+      sessionStorage.setItem(INSTALL_HIDE_KEY, '1');
+      box.remove();
+    });
+    const btn = document.getElementById('install-btn');
+    btn?.addEventListener('click', async () => {
+      if (state.deferredInstall) {
+        state.deferredInstall.prompt();
+        try {
+          await state.deferredInstall.userChoice;
+        } catch {
+          /* afvist */
+        }
+        state.deferredInstall = null;
+        box.remove();
+        return;
+      }
+      setStatus('På Fairphone med /e/OS: åbn menuen øverst til højre og vælg Føj til hjemmeskærm.', 'ok');
+    });
+  }
+
+  async function saveArticle(status, opts = {}) {
     if (blockDemo()) return;
+    const imageOnly = opts.imageOnly === true;
     const a = readArticleForm();
     if (!a.title || !a.slug) return setStatus('Rubrikken skal udfyldes.', 'err');
-    a.status = status;
-    if (status === 'published' && !a.date) a.date = nowStamp();
     const fileInput = document.getElementById('a-image');
     const file = fileInput?.files?.[0];
-    const label = status === 'published' ? 'Udgiver…' : status === 'hidden' ? 'Skjuler…' : 'Gemmer kladde…';
-    setStatus(label);
+    if (imageOnly && !file) return setStatus('Vælg et billede først.', 'err');
+    if (imageOnly) {
+      status = a.status && a.status !== 'hidden' ? a.status : 'published';
+    }
+    a.status = status;
+    if (status === 'published' && !a.date) a.date = nowStamp();
+    const label = imageOnly
+      ? 'Gemmer billede…'
+      : status === 'published'
+        ? 'Udgiver…'
+        : status === 'hidden'
+          ? 'Skjuler…'
+          : 'Gemmer kladde…';
+    setStatus(label, 'busy');
     try {
       if (file) {
         const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace('jpeg', 'jpg');
-        const rel = `media/featured/${a.slug}.${ext}`;
+        const prev = String(a.featured_image_local || '').replace(/^\//, '');
+        const prevExt = prev.split('.').pop();
+        const rel =
+          prev && /^media\/featured\//.test(prev) && prevExt === ext
+            ? prev
+            : `media/featured/${a.slug}.${ext}`;
         const b64 = await fileToB64(file);
         let sha = null;
         try {
@@ -1139,6 +1332,10 @@
         await FMGit.putBase64(`public/${rel}`, b64, sha, `Billede: ${a.slug}`);
         a.featured_image_local = `/${rel}`;
         a.featured_image = `https://mattomadsen.github.io/folketsmedie/${rel}`;
+        a.content = applyFeaturedImageToContent(a.content, featuredPublicSrc(rel), a.title);
+        const contentEl = document.getElementById('a-content');
+        if (contentEl) contentEl.value = a.content;
+        refreshPreview();
       }
       if (!a.id) {
         const ids = mergedArticles().map((x) => Number(x.id) || 0);
@@ -1159,22 +1356,29 @@
       const idx = state.manual.articles.findIndex((x) => x.slug === a.slug);
       if (idx >= 0) state.manual.articles[idx] = record;
       else state.manual.articles.unshift(record);
-      const put = await FMGit.putJson(
-        'data/manual.json',
-        state.manual,
-        state.manualSha,
-        status === 'published' ? `Udgiv artikel: ${a.title}` : `Kladde: ${a.title}`
-      );
+      const message = imageOnly
+        ? `Billede: ${a.slug}`
+        : status === 'published'
+          ? `Udgiv artikel: ${a.title}`
+          : status === 'hidden'
+            ? `Skjul artikel: ${a.title}`
+            : `Kladde: ${a.title}`;
+      const put = await FMGit.putJson('data/manual.json', state.manual, state.manualSha, message);
       state.manualSha = put.content?.sha || state.manualSha;
       state.article = { ...state.article, ...record };
-      setStatus(
-        status === 'published'
-          ? 'Udgivet. Sitet opdaterer om et øjeblik.'
-          : status === 'hidden'
-            ? 'Skjult. Den er ikke på forsiden.'
-            : 'Kladde gemt. Den er ikke på forsiden.',
-        'ok'
-      );
+      if (status === 'hidden') {
+        setStatus('Skjul er gemt. Skjulte artikler fjernes ikke automatisk fra sitet, så intet udgivet forsvinder.', 'ok');
+        return;
+      }
+      if (status === 'published') {
+        await waitForDeploy({
+          slug: a.slug,
+          imagePath: a.featured_image_local,
+          since: new Date(Date.now() - 15000).toISOString(),
+        });
+        return;
+      }
+      setStatus('Kladde gemt. Den er ikke på forsiden.', 'ok');
     } catch (err) {
       setStatus(err.message || 'Kunne ikke gemme', 'err');
     }
@@ -2291,6 +2495,11 @@
   window.addEventListener('hashchange', () => {
     const h = houseFromHash();
     if (h !== state.house) setHouse(h);
+  });
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    state.deferredInstall = event;
   });
 
   loadLocal();

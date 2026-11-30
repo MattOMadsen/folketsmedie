@@ -3,7 +3,7 @@
  * Offline: the small offline.html shell, not an article list.
  * Cache: hashed build files and icons only.
  */
-const VERSION = 'fm-pwa-3';
+const VERSION = 'fm-pwa-4';
 const SHELL = `fm-shell-${VERSION}`;
 const ASSETS = `fm-assets-${VERSION}`;
 const SCOPE = '/folketsmedie/';
@@ -87,6 +87,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(SCOPE)) return;
+  if (url.pathname.startsWith(`${SCOPE}admin/`)) return;
 
   if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/manifest.webmanifest')) {
     event.respondWith(fetch(request));

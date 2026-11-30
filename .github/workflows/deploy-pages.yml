@@ -1,0 +1,60 @@
+name: Udgiv til GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "public/**"
+      - "src/**"
+      - "scripts/deploy-pages-action.sh"
+      - "package.json"
+      - "package-lock.json"
+      - "astro.config.mjs"
+      - "tsconfig.json"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src-main
+
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: live-pages
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: src-main/package-lock.json
+
+      - name: Install and build
+        working-directory: src-main
+        run: |
+          npm ci
+          npm run build
+
+      - name: Tjek og udgiv
+        env:
+          DIST_DIR: ${{ github.workspace }}/src-main/dist
+          LIVE_DIR: ${{ github.workspace }}/live-pages
+          COMMIT_MSG: Deploy: automatisk udgivelse fra main (${{ github.sha }})
+        run: bash src-main/scripts/deploy-pages-action.sh
