@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "python3 scripts/make-admin-icons.py",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
