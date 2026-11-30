@@ -1,0 +1,156 @@
+{
+  "updated": "2026-11-30",
+  "currency": "DKK",
+  "country": "Afghanistan",
+  "countryCode": "AF",
+  "kind": "official",
+  "source": "OpenAid, Udenrigsministeriet — udbetalinger (disbursements)",
+  "note": "Årstotalerne er OpenAids officielle udbetalinger til Afghanistan. Kanallinjerne er de FN-poster, vi har låst i de samme årlige lister. De summerer ikke til årstotalet; resten er øvrige udbetalinger, blandt andet NGO'er og andre programmer.",
+  "articleUrl": "/folketsmedie/artikel/fn-floej-kontanter-til-kabul-danmark-betalte-med/",
+  "articleTitle": "FN fløj milliarder i kontanter til Kabul. Danmark betalte med ind i det samme system",
+  "period": {
+    "from": 2022,
+    "to": 2025
+  },
+  "totalDkk": 999079386.52,
+  "totalLabel": "999 mio. kr.",
+  "years": [
+    {
+      "year": 2022,
+      "amountDkk": 254212293.46,
+      "label": "254 mio. kr.",
+      "sourceUrl": "https://openaid.um.dk/country-region/AF/2022",
+      "channels": [
+        {
+          "id": "wfp",
+          "org": "WFP — Verdensfødevareprogrammet",
+          "amountDkk": 38500000
+        },
+        {
+          "id": "unfpa",
+          "org": "UNFPA — FN's befolkningsfond",
+          "amountDkk": 19000000
+        },
+        {
+          "id": "undp",
+          "org": "UNDP's fond i Afghanistan",
+          "amountDkk": 17500000
+        },
+        {
+          "id": "unhcr",
+          "org": "UNHCR — FN's flygtningehøjkommissariat",
+          "amountDkk": 14025000
+        },
+        {
+          "id": "unicef",
+          "org": "UNICEF",
+          "amountDkk": 2640000
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "amountDkk": 261909872.86,
+      "label": "262 mio. kr.",
+      "sourceUrl": "https://openaid.um.dk/country-region/AF/2023",
+      "channels": [
+        {
+          "id": "unhcr",
+          "org": "UNHCR — to poster (15 mio. + 14,025 mio.)",
+          "amountDkk": 29025000
+        },
+        {
+          "id": "unicef",
+          "org": "UNICEF, humanitært",
+          "amountDkk": 16000000
+        },
+        {
+          "id": "ocha-ahf",
+          "org": "OCHA — Afghanistan Humanitarian Fund",
+          "amountDkk": 15000000
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "amountDkk": 233625703.45,
+      "label": "234 mio. kr.",
+      "sourceUrl": "https://openaid.um.dk/country-region/AF/2024",
+      "channels": [
+        {
+          "id": "ocha-ahf",
+          "org": "OCHA — Afghanistan Humanitarian Fund",
+          "amountDkk": 20000000
+        },
+        {
+          "id": "unhcr",
+          "org": "UNHCR — FN's flygtningehøjkommissariat",
+          "amountDkk": 14025000
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "amountDkk": 249331516.75,
+      "label": "249 mio. kr.",
+      "sourceUrl": "https://openaid.um.dk/country-region/AF/2025",
+      "channels": [
+        {
+          "id": "ocha-ahf",
+          "org": "OCHA — Afghanistan Humanitarian Fund",
+          "amountDkk": 30000000
+        },
+        {
+          "id": "unhcr",
+          "org": "UNHCR — FN's flygtningehøjkommissariat",
+          "amountDkk": 14025000
+        }
+      ],
+      "otherNotable": [
+        {
+          "org": "Afghanistan Transition Programme, phase II",
+          "amountDkk": 139744140,
+          "note": "Stor programlinje i 2025. Ikke en af de seks FN-kanaler i tabellen."
+        }
+      ]
+    }
+  ],
+  "channelsSummary": [
+    {
+      "id": "wfp",
+      "org": "WFP — Verdensfødevareprogrammet",
+      "amountDkk": 38500000,
+      "years": "2022"
+    },
+    {
+      "id": "ocha-ahf",
+      "org": "OCHA — Afghanistan Humanitarian Fund",
+      "amountDkk": 65000000,
+      "years": "2023–2025 (15 + 20 + 30 mio.)"
+    },
+    {
+      "id": "unhcr",
+      "org": "UNHCR — FN's flygtningehøjkommissariat",
+      "amountDkk": 71100000,
+      "years": "2022–2025"
+    },
+    {
+      "id": "unicef",
+      "org": "UNICEF",
+      "amountDkk": 18640000,
+      "years": "2022–2023"
+    },
+    {
+      "id": "unfpa",
+      "org": "UNFPA — FN's befolkningsfond",
+      "amountDkk": 19000000,
+      "years": "2022"
+    },
+    {
+      "id": "undp",
+      "org": "UNDP's fond i Afghanistan",
+      "amountDkk": 17500000,
+      "years": "2022"
+    }
+  ]
+}
