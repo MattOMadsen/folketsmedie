@@ -1,0 +1,29 @@
+name: fix-lastrum-jpg
+on:
+  push:
+    branches:
+      - fm/skattejaegeren-afghanistan-featured-jpg
+    paths:
+      - '.github/workflows/fix-lastrum-jpg.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fm/skattejaegeren-afghanistan-featured-jpg
+      - name: Erstat base64-tekst med rigtig JPEG
+        run: |
+          set -euo pipefail
+          src="public/media/featured/fn-floej-kontanter-til-kabul-danmark-betalte-med.jpg"
+          dst="public/media/featured/fn-kontanter-kabul-lastrum.jpg"
+          test -f "$src"
+          cp -a "$src" "$dst"
+          python3 -c "from pathlib import Path; b=Path('public/media/featured/fn-kontanter-kabul-lastrum.jpg').read_bytes(); assert b.startswith(b'\xff\xd8'), b[:20]; assert len(b)==328651, len(b)"
+          git config user.name "MattOMadsen"
+          git config user.email "mattomadsen@proton.me"
+          git add "$dst"
+          git commit -m "Billede: fn-kontanter-kabul-lastrum.jpg (rigtig JPEG)"
+          git push
