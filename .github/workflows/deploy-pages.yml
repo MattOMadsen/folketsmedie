@@ -56,5 +56,5 @@ jobs:
         env:
           DIST_DIR: ${{ github.workspace }}/src-main/dist
           LIVE_DIR: ${{ github.workspace }}/live-pages
-          COMMIT_MSG: Deploy: automatisk udgivelse fra main (${{ github.sha }})
+          COMMIT_MSG: "Deploy: automatisk udgivelse fra main (${{ github.sha }})"
         run: bash src-main/scripts/deploy-pages-action.sh
