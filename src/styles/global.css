@@ -76,10 +76,9 @@ img {
   display: block;
 }
 
-/* —— Fast top (hus + støtte + menu) —— */
+/* —— Top: hus-bjælken scroller væk; kun logo og menu er sticky —— */
 .site-top {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 50;
 }
 
@@ -173,10 +172,17 @@ body.app-shell .support-bar--foot {
 
 /* —— Header —— */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   min-height: var(--header-h);
   background: rgba(247, 244, 241, 0.94);
   backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid var(--border-soft);
+}
+
+.site-header.is-scrolled .search-box--compact {
+  display: none;
 }
 
 .site-header__inner {
