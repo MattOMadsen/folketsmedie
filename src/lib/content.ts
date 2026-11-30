@@ -1,4 +1,6 @@
 import exportData from '../../data/export.json';
+import manualData from '../../data/manual.json';
+import { mergeManualArticles, type ManualFile } from './mergeManual';
 
 export type Article = {
   id: number;
@@ -51,7 +53,11 @@ export type ExportData = {
   };
 };
 
-export const data = exportData as ExportData;
+const exported = exportData as ExportData;
+export const data: ExportData = {
+  ...exported,
+  articles: mergeManualArticles(exported.articles, (manualData as ManualFile).articles),
+};
 
 const articleSlugs = new Set(data.articles.map((a) => a.slug));
 const docSlugs = new Set(data.videos.map((v) => v.slug));
