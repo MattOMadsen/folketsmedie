@@ -298,6 +298,7 @@ async function loadAll() {
       homeShortage,
       absurdOpen,
       absurdCivil,
+      openaidAfghanistan,
     ] = await Promise.all([
       fetchJson('data/aid-totals.json').catch(() => FALLBACK_AID),
       fetchJson('data/projects.json'),
@@ -318,6 +319,7 @@ async function loadAll() {
       fetchJson('data/home-shortage.json').catch(() => null),
       fetchJson('data/absurd-open.json').catch(() => null),
       fetchJson('data/absurd-civil.json').catch(() => null),
+      fetchJson('data/openaid-afghanistan.json').catch(() => null),
     ]);
     applyStats(aid);
     cache = {
@@ -340,6 +342,7 @@ async function loadAll() {
       homeShortage,
       absurdOpen,
       absurdCivil,
+      openaidAfghanistan,
     };
     return cache;
   } catch (e) {
@@ -515,6 +518,96 @@ function renderCivil(d, limit) {
   return renderGrantGallery(d.absurdCivil, { limit, id: 'civil', cardClass: 'civil-card' });
 }
 
+
+function renderOpenAidAfghanistan(d, opts = {}) {
+  const af = d.openaidAfghanistan;
+  if (!af) return '';
+  const compact = !!opts.compact;
+  const article = af.articleUrl
+    ? `<a href="${esc(af.articleUrl)}" target="_top">${esc(af.articleTitle || 'Læs artiklen')}</a>`
+    : '';
+  const yearLinks = (af.years || [])
+    .map(
+      (y) =>
+        y.sourceUrl
+          ? `<a href="${esc(y.sourceUrl)}" target="_blank" rel="noopener">${esc(String(y.year))}</a>`
+          : esc(String(y.year))
+    )
+    .join(', ');
+
+  const yearRows = (af.years || [])
+    .map((y) => {
+      const href = y.sourceUrl
+        ? `<a href="${esc(y.sourceUrl)}" target="_blank" rel="noopener">${esc(String(y.year))}</a>`
+        : esc(String(y.year));
+      return `<tr>
+        <td>${href}</td>
+        <td class="num">${esc(y.label || fmtShort(y.amountDkk))}</td>
+      </tr>`;
+    })
+    .join('');
+
+  const channelRows = (af.channelsSummary || [])
+    .map(
+      (c) => `<tr>
+        <td>${esc(c.org)}</td>
+        <td class="num">${esc(fmtShort(c.amountDkk))}</td>
+        <td class="muted">${esc(c.years || '')}</td>
+      </tr>`
+    )
+    .join('');
+
+  if (compact) {
+    return `
+    <div class="panel" id="openaid-afghanistan">
+      <h2>Afghanistan: ${esc(af.totalLabel || fmtShort(af.totalDkk))}</h2>
+      <p>
+        <span class="badge ok">officiel</span>
+        OpenAid viser, at Danmark i ${esc(String(af.period?.from || 2022))}–${esc(String(af.period?.to || 2025))}
+        udbetalte <strong>${esc(af.totalLabel || fmtShort(af.totalDkk))}</strong> til Afghanistan.
+      </p>
+      <p class="muted">Det er udbetalinger gennem FN og hjælpeorganisationer — blandt andet WFP, OCHA's Afghanistan Humanitarian Fund, UNHCR, UNICEF, UNFPA og UNDP. Kilde: OpenAid ${yearLinks}.</p>
+      <p>${article ? `${article} · ` : ''}<a href="#/indsigt">Se fordelingen under Indsigt →</a></p>
+    </div>`;
+  }
+
+  const notable = (af.years || [])
+    .flatMap((y) => (y.otherNotable || []).map((n) => ({ ...n, year: y.year })))
+    .map(
+      (n) =>
+        `<p><span class="badge ok">officiel</span> ${esc(String(n.year))}: <strong>${esc(fmtShort(n.amountDkk))}</strong> til ${esc(n.org)}${n.note ? ` — ${esc(n.note)}` : ''}</p>`
+    )
+    .join('');
+
+  return `
+    <div class="panel" id="openaid-afghanistan">
+      <h2>OpenAid Afghanistan (${esc(String(af.period?.from || 2022))}–${esc(String(af.period?.to || 2025))})</h2>
+      <p>
+        <span class="badge ok">officiel</span>
+        Udenrigsministeriets eget regnskab, OpenAid, viser
+        <strong>${esc(af.totalLabel || fmtShort(af.totalDkk))}</strong>
+        udbetalt til Afghanistan på fire år.
+      </p>
+      <div style="overflow-x:auto">
+        <table class="hall-table">
+          <thead><tr><th>År</th><th>Udbetalt</th></tr></thead>
+          <tbody>${yearRows}</tbody>
+          <tfoot><tr><td>I alt</td><td class="num">${esc(af.totalLabel || fmtShort(af.totalDkk))}</td></tr></tfoot>
+        </table>
+      </div>
+      <p style="margin-top:1.1rem">FN-kanaler, vi har låst i de samme årlige lister. De summerer ikke til årstotalet; resten er øvrige udbetalinger.</p>
+      <div style="overflow-x:auto">
+        <table class="hall-table">
+          <thead><tr><th>Kanal</th><th>Beløb</th><th>År</th></tr></thead>
+          <tbody>${channelRows}</tbody>
+        </table>
+      </div>
+      ${notable}
+      <p class="muted">${esc(af.note || '')} Kilder: OpenAid ${yearLinks}.</p>
+      ${article ? `<p>${article}</p>` : ''}
+    </div>`;
+}
+
 function renderHome(d) {
   return `
     <section class="hero hero-home">
@@ -556,6 +649,7 @@ function renderHome(d) {
       ).join('')}
     </div>
 
+    ${renderOpenAidAfghanistan(d, { compact: true })}
     ${renderHomeVsAway(d, { full: false })}
     ${renderAbsurd(d, 4)}
     ${renderCivil(d, 4)}
@@ -1158,13 +1252,7 @@ function renderGrav(d) {
       <p>Se <a href="#/open">OpEn-katalog</a> — 262 bevillinger, sum ca. 129 mio. i sample.</p>
     </div>
 
-    <div class="panel">
-      <h2>OpenAid / næste lag</h2>
-      <p class="muted">
-        openaid.um.dk var utilgængelig ved scrape (timeout). Næste: IATI-filer fra UM, finanslovsposter,
-        MS/Oxfam årsrapporter for de 129/103 mio. partnerskaber.
-      </p>
-    </div>
+    ${renderOpenAidAfghanistan(d)}
 
     <div class="panel">
       <h2>Baronens NGO-mini-serie — status</h2>
@@ -1235,7 +1323,7 @@ function renderGrav(d) {
     <div class="section-head"><h2>Næste grave-trin</h2></div>
     <div class="grid cols-2">
       <div class="card"><h3>OpEn-katalog</h3><p class="blurb">Alle 200+ OpEn-bevillinger med beløb i data/</p></div>
-      <div class="card"><h3>OpenAid bilateralt</h3><p class="blurb">Land-for-land: hvad siger um.dk-databasen?</p></div>
+      <div class="card"><h3>OpenAid Afghanistan</h3><p class="blurb">999 mio. kr. 2022–2025 — WFP, OCHA, UNHCR m.fl. ligger under Indsigt.</p></div>
       <div class="card"><h3>NGO-mini-serie match</h3><p class="blurb">Ghana Venskab, Crossing Borders … → CISU-id</p></div>
       <div class="card"><h3>Aktindsigt</h3><p class="blurb">Slutregnskaber + MS-ansøgninger (Statsstyret-metode)</p></div>
     </div>
