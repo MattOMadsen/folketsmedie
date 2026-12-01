@@ -1,0 +1,45 @@
+---
+// Sætter tema før første maling, så siden ikke blinker.
+// localStorage "fm-theme": "light" | "dark" | "auto" (eller tom = auto).
+---
+<script is:inline>
+  (function () {
+    var KEY = "fm-theme";
+    var LIGHT = "#f7f4f1";
+    var DARK = "#161210";
+    function stored() {
+      try {
+        var s = localStorage.getItem(KEY);
+        if (s === "light" || s === "dark") return s;
+      } catch (e) {}
+      return "auto";
+    }
+    function prefersDark() {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function resolved(mode) {
+      return mode === "dark" || (mode !== "light" && prefersDark());
+    }
+    function apply(mode) {
+      var root = document.documentElement;
+      if (mode === "auto") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", mode);
+      root.setAttribute("data-theme-mode", mode);
+      var color = resolved(mode) ? DARK : LIGHT;
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < metas.length; i++) {
+        if (!metas[i].getAttribute("media")) metas[i].setAttribute("content", color);
+      }
+    }
+    window.__fmTheme = {
+      KEY: KEY,
+      stored: stored,
+      apply: apply,
+      resolved: resolved,
+      prefersDark: prefersDark,
+      LIGHT: LIGHT,
+      DARK: DARK,
+    };
+    apply(stored());
+  })();
+</script>

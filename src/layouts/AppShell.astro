@@ -3,6 +3,8 @@ import '../styles/global.css';
 import SupportBanner from '../components/SupportBanner.astro';
 import HouseSwitch from '../components/HouseSwitch.astro';
 import PwaHead from '../components/PwaHead.astro';
+import ThemeBoot from '../components/ThemeBoot.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -23,6 +25,7 @@ const canonical = `${site}${base}${house}/`;
 <html lang="da">
   <head>
     <meta charset="UTF-8" />
+    <ThemeBoot />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f7f4f1" />
@@ -42,6 +45,9 @@ const canonical = `${site}${base}${house}/`;
   <body class="app-shell">
     <div class="site-top">
       <HouseSwitch current={house} />
+      <div class="app-shell-tools">
+        <ThemeToggle />
+      </div>
     </div>
     <iframe
       class="app-frame"
