@@ -261,6 +261,7 @@ async function showPoliticianModal(politicianId, targetScandalId = null) {
                       <div class="font-semibold text-[#C8102E]">${networkName}</div>
                       <div class="text-xs text-slate-500 dark:text-slate-400">${aff.organization || ''} • ${aff.year || ''}</div>
                       ${aff.role ? `<div class="text-sm text-slate-600 dark:text-slate-300 mt-1">${aff.role}</div>` : ''}
+                      ${typeof window.renderSourceLinks === 'function' && (aff.sourceUrl || aff.archiveUrl || aff.source) ? `<div class="text-xs mt-2">${window.renderSourceLinks(aff)}</div>` : ''}
                     </div>
                   `;
                 }).join('')}

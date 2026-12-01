@@ -19,7 +19,7 @@
             </div>
             <div>
                 <h1 class="text-4xl font-bold tracking-tight">Internationale Netværk & Overlap</h1>
-                <p class="text-slate-600 dark:text-slate-400 mt-1">Klik på et netværk for at se hvilke politikere der deler de samme internationale tilknytninger. Skab gennemsigtighed om WEF, Bilderberg, Young Global Leaders og andre netværk.</p>
+                <p class="text-slate-600 dark:text-slate-400 mt-1">Klik på et netværk for at se, hvem der deler de samme internationale tilknytninger. Dokumenterede WEF-forbindelser er samlet øverst og delt i officiel titel, aftale som minister og deltagelse i Davos. Kongehuset er markeret særskilt.</p>
             </div>
         </div>
     </div>
@@ -61,21 +61,26 @@
         </div>
     </div>
 
+    <div class="max-w-7xl mx-auto px-6 pb-8">
+        <div id="wefDocumented" class="hidden"></div>
+    </div>
+
     <div class="max-w-7xl mx-auto px-6 pb-12">
         <div id="loadingState" class="py-8 text-center text-slate-500 dark:text-slate-400">Indlæser netværksdata...</div>
 
+        <h2 id="networksHeading" class="hidden text-xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">Øvrige internationale netværk</h2>
         <div id="networksGrid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
 
     <script src="js/site-stats.js"></script>
     <script src="js/data.js"></script>
-    <script src="js/cross-reference.js"></script>
-    <script src="js/modal-core.js"></script>
+    <script src="js/cross-reference.js?v=2026-12-01-wef"></script>
+    <script src="js/modal-core.js?v=2026-12-01-wef"></script>
     <script src="js/modal-scandal.js"></script>
-    <script src="js/modal-affiliations.js"></script>
-    <script src="js/network-profiles.js"></script>
-    <script src="js/modal-network-overview.js"></script>
-    <script src="js/modal-networks.js"></script>
+    <script src="js/modal-affiliations.js?v=2026-12-01-wef"></script>
+    <script src="js/network-profiles.js?v=2026-12-01-wef"></script>
+    <script src="js/modal-network-overview.js?v=2026-12-01-wef"></script>
+    <script src="js/modal-networks.js?v=2026-12-01-wef"></script>
     <script src="js/version.js"></script>
     <script src="js/pwa.js"></script>
     <script src="js/navbar.js"></script>
@@ -91,7 +96,7 @@
             allNetworks.forEach(net => net.politicians.forEach(p => totalPoliticians.add(p.id)));
             bar.innerHTML = `
                 <span class="font-semibold">${totalNetworks}</span> unikke netværk • 
-                <span class="font-semibold">${totalPoliticians.size}</span> politikere dækket
+                <span class="font-semibold">${totalPoliticians.size}</span> personer i netværkskortene
                 ${shownCount !== undefined && shownCount !== totalNetworks ? ` <span class="text-[#C8102E]">(${shownCount} vist)</span>` : ''}
             `;
         }
@@ -144,6 +149,11 @@
                 const grid = document.getElementById('networksGrid');
                 document.getElementById('loadingState').classList.add('hidden');
                 grid.classList.remove('hidden');
+                const heading = document.getElementById('networksHeading');
+                if (heading) heading.classList.remove('hidden');
+                if (typeof window.renderWefDocumentedSection === 'function') {
+                    window.renderWefDocumentedSection(document.getElementById('wefDocumented'));
+                }
 
                 applyFilters();
                 updateStats(allNetworks.length);
@@ -199,7 +209,7 @@
                                 <div class="font-semibold text-xl text-slate-900 dark:text-white">${net.name}</div>
                                 ${largeBadge}
                             </div>
-                            <div class="text-xs mt-2 px-3 py-1 inline-block bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full">${net.politicians.length} politikere</div>
+                            <div class="text-xs mt-2 px-3 py-1 inline-block bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full">${net.politicians.length} personer</div>
                             ${previewHTML}
                         </div>
                         <div class="text-5xl font-bold text-[#C8102E] ml-4">${net.politicians.length}</div>
