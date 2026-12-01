@@ -11,8 +11,18 @@
       "outcome": "Løkke betalte gaverne tilbage, men sagen skadede hans troværdighed og førte til skærpede regler for ministre.",
       "justiceAnalysis": "Sagen viser, hvor tæt grænsen mellem privat og offentlig rolle kan være for toppolitikere. En klarere lovgivning og uafhængig kontrol burde have været på plads tidligere for at undgå mistanke om korruption.",
       "mediaLinks": [
-        {"name": "Politiken", "url": "https://politiken.dk", "title": "Løkke modtog ulovlige gaver", "date": "2010"},
-        {"name": "Berlingske", "url": "https://berlingske.dk", "title": "Gave-sagen truer Løkkes troværdighed", "date": "2010"}
+        {
+          "name": "Politiken",
+          "url": "https://politiken.dk",
+          "title": "Løkke modtog ulovlige gaver",
+          "date": "2010"
+        },
+        {
+          "name": "Berlingske",
+          "url": "https://berlingske.dk",
+          "title": "Gave-sagen truer Løkkes troværdighed",
+          "date": "2010"
+        }
       ]
     },
     {
@@ -25,7 +35,12 @@
       "outcome": "Han betalte for den private kørsel og undskyldte, men sagen bidrog til billedet af en politiker, der ikke altid fulgte sine egne regler.",
       "justiceAnalysis": "Selvom det var en mindre sag, viser den en manglende respekt for de regler, han selv var med til at fastsætte. En uafhængig kontrol af ministres brug af privilegier ville have været hensigtsmæssig.",
       "mediaLinks": [
-        {"name": "DR", "url": "https://dr.dk", "title": "Løkke brugte ministerbil privat", "date": "2014"}
+        {
+          "name": "DR",
+          "url": "https://dr.dk",
+          "title": "Løkke brugte ministerbil privat",
+          "date": "2014"
+        }
       ]
     }
   ],
@@ -46,7 +61,38 @@
       "type": "Erhvervsstøtte"
     }
   ],
-  "affiliations": [],
+  "affiliations": [
+    {
+      "name": "Samarbejdsaftale med WEF",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2018",
+      "role": "Statsminister, da regeringen underskrev MoU med WEF i Davos 25. januar 2018",
+      "type": "minister_agreement",
+      "source": "Regeringen.dk, 25. januar 2018",
+      "sourceUrl": "https://regeringen.dk/aktuelt/nyheder/2018/danmark-underskriver-samarbejdsaftale-med-world-economic-forum/",
+      "archiveUrl": "https://web.archive.org/web/*/https://regeringen.dk/aktuelt/nyheder/2018/danmark-underskriver-samarbejdsaftale-med-world-economic-forum/"
+    },
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2011",
+      "role": "Deltager i Davos som statsminister",
+      "type": "davos_participant",
+      "source": "WEF public figures-liste AM11",
+      "sourceUrl": "https://www3.weforum.org/docs/AM11/WEF_AM11_PublicFiguresParticipants.pdf",
+      "archiveUrl": "https://web.archive.org/web/*/https://www3.weforum.org/docs/AM11/WEF_AM11_PublicFiguresParticipants.pdf"
+    },
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2013",
+      "role": "Deltager i Davos som formand for Global Green Growth Institute",
+      "type": "davos_participant",
+      "source": "WEF-deltagerliste AM13",
+      "sourceUrl": "https://smartcdn.gprod.postmedia.digital/calgaryherald/wp-content/uploads/2013/01/wef_am13_participants_34ezx6jlxk.pdf",
+      "archiveUrl": "https://web.archive.org/web/*/https://www3.weforum.org/docs/AM13/wef_am13_participants.pdf"
+    }
+  ],
   "brokenPromises": [
     {
       "title": "Vi lover at sænke skatten og give danskerne flere penge mellem hænderne",
