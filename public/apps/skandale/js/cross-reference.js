@@ -8,11 +8,18 @@ const NETWORK_CANONICAL = {
   'bilderberg group': 'Bilderberg Meetings',
   'bilderberg-gruppen': 'Bilderberg Meetings',
   'bilderberg': 'Bilderberg Meetings',
+  'world economic forum annual meeting': 'World Economic Forum Annual Meeting',
   'world economic forum': 'World Economic Forum (WEF)',
   'world economic forum (wef)': 'World Economic Forum (WEF)',
   'wef': 'World Economic Forum (WEF)',
   'global shapers hub': 'Global Shapers Hub',
-  'global shapers': 'Global Shapers Hub'
+  'global shapers': 'Global Shapers Hub',
+  'global leaders for tomorrow': 'Global Leaders for Tomorrow',
+  'glt': 'Global Leaders for Tomorrow',
+  'wef-personprofil': 'WEF-personprofil',
+  'samarbejdsaftale med wef': 'Samarbejdsaftale med WEF',
+  'agenda contributor': 'Agenda Contributor',
+  'schwab foundation for social entrepreneurship': 'Schwab Foundation for Social Entrepreneurship'
 };
 
 const SCANDAL_TOPIC_KEYWORDS = {
@@ -254,12 +261,17 @@ function findPoliticiansByNetwork(networkName, organization) {
     (politician.affiliations || []).forEach(aff => {
       const affCanonical = normalizeNetworkName(aff.name, aff.organization);
       if (affCanonical === canonical) {
-        results.set(politician.id, {
+        results.set(`${politician.id}|${aff.year || ''}|${aff.role || ''}|${aff.sourceUrl || ''}`, {
           id: politician.id,
           name: politician.name,
           party: politician.party,
+          category: politician.category || '',
           year: aff.year || '',
-          role: aff.role || ''
+          role: aff.role || '',
+          type: aff.type || '',
+          source: aff.source || '',
+          sourceUrl: aff.sourceUrl || '',
+          archiveUrl: aff.archiveUrl || ''
         });
       }
     });
