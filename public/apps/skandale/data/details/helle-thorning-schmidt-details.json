@@ -2,6 +2,47 @@
   "id": 4,
   "name": "Helle Thorning-Schmidt",
   "bio": "Danmarks første kvindelige statsminister (2011-2015) og formand for Socialdemokratiet. Kendt for pragmatisk ledelse, men involveret i flere kontroverser omkring privatøkonomi og offentlige optrædener.",
-  "affiliations": [],
+  "affiliations": [
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2017",
+      "role": "Medformand (co-chair) for Davos 2017",
+      "type": "official_title",
+      "source": "WEF-pressemeddelelse 15. december 2016",
+      "sourceUrl": "https://www.weforum.org/press/2016/12/world-economic-forum-annual-meeting-to-focus-on-five-challenges-for-2017/",
+      "archiveUrl": "https://web.archive.org/web/*/https://www.weforum.org/press/2016/12/world-economic-forum-annual-meeting-to-focus-on-five-challenges-for-2017/"
+    },
+    {
+      "name": "Schwab Foundation for Social Entrepreneurship",
+      "organization": "Schwab Foundation for Social Entrepreneurship",
+      "year": "2017–",
+      "role": "Bestyrelsesmedlem (ifølge WEF-profil)",
+      "type": "official_title",
+      "source": "WEF-personprofil",
+      "sourceUrl": "https://www.weforum.org/people/helle-thorning-schmidt/",
+      "archiveUrl": "https://web.archive.org/web/*/https://www.weforum.org/people/helle-thorning-schmidt/"
+    },
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2011",
+      "role": "Deltager i Davos som partileder for Socialdemokratiet",
+      "type": "davos_participant",
+      "source": "WEF public figures-liste AM11",
+      "sourceUrl": "https://www3.weforum.org/docs/AM11/WEF_AM11_PublicFiguresParticipants.pdf",
+      "archiveUrl": "https://web.archive.org/web/*/https://www3.weforum.org/docs/AM11/WEF_AM11_PublicFiguresParticipants.pdf"
+    },
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2013",
+      "role": "Deltager i Davos som statsminister",
+      "type": "davos_participant",
+      "source": "WEF-deltagerliste AM13",
+      "sourceUrl": "https://smartcdn.gprod.postmedia.digital/calgaryherald/wp-content/uploads/2013/01/wef_am13_participants_34ezx6jlxk.pdf",
+      "archiveUrl": "https://web.archive.org/web/*/https://www3.weforum.org/docs/AM13/wef_am13_participants.pdf"
+    }
+  ],
   "timeline": "1990'erne – Begyndte i DSU.\n2005 – Valgt til Folketinget.\n2011 – Første kvindelige statsminister.\n2011-2015 – Statsminister.\n2015-2019 – Medlem af Europa-Parlamentet.\n2019-2022 – Formand for Save the Children International."
 }
