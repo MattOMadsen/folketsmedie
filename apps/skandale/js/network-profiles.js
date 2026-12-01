@@ -13,6 +13,12 @@ const NETWORK_PROFILES = {
     why: 'WEF er ikke en folkevalgt institution — men dens alumni og partnerskaber former den politiske tone i mange lande. Når danske politikere optræder som WEF-ansigter, låner de troværdighed fra et eliteforum, som de fleste danskere aldrig er inviteret ind i.',
     footnote: 'WEF er åbent om sin eksistens og mange arrangementer; indflydelsen sker ofte via netværk, ikke via Folketinget.'
   },
+  'Global Leaders for Tomorrow': {
+    tagline: 'Forløberen for Young Global Leaders.',
+    what: 'Global Leaders for Tomorrow (GLT) var World Economic Forums ledelsesprogram fra 1993 til 2003. I 2004 blev det afløst af Young Global Leaders. Deltagerne blev udvalgt af forumet og offentliggjort på officielle klasselister.',
+    why: 'En plads på en officiel GLT-liste er en dokumenteret WEF-titel — ikke bare et møde i Davos. Det er stadig vælgerne, der burde vide, hvem der blev optaget, og hvornår.',
+    footnote: 'De officielle klasse-PDF-filer er den autoritative kilde.'
+  },
   'Young Global Leaders': {
     tagline: 'Karrierepipeline fra Davos til Christiansborg.',
     what: 'Young Global Leaders (YGL) er et WEF-program fra 2004, der hvert år udvælger ledere under 40 fra politik, erhverv, akademia og civilsamfund. Formålet er at “forme fremtidens ledelse” gennem netværk, mentorordninger og globale møder.',
@@ -270,6 +276,11 @@ const NETWORK_PROFILE_ALIASES = {
   'world economic forum': 'World Economic Forum (WEF)',
   'wef': 'World Economic Forum (WEF)',
   'young global leaders': 'Young Global Leaders',
+  'global leaders for tomorrow': 'Global Leaders for Tomorrow',
+  'glt': 'Global Leaders for Tomorrow',
+  'wef-personprofil': 'World Economic Forum (WEF)',
+  'samarbejdsaftale med wef': 'World Economic Forum (WEF)',
+  'world economic forum annual meeting': 'World Economic Forum (WEF)',
   'young global leader': 'Young Global Leaders',
   'ygl': 'Young Global Leaders',
   'global shapers hub': 'Global Shapers Hub',
@@ -386,3 +397,148 @@ function renderNetworkProfileSection(displayName) {
 
 window.getNetworkProfile = getNetworkProfile;
 window.renderNetworkProfileSection = renderNetworkProfileSection;
+
+const WEF_TYPE_LABELS = {
+  official_title: 'Officiel WEF-titel eller medlemskab',
+  minister_agreement: 'Aftale som minister',
+  davos_participant: 'Deltager i Davos',
+  wef_profile: 'WEF-personprofil'
+};
+
+const WEF_TYPE_ORDER = ['official_title', 'minister_agreement', 'davos_participant', 'wef_profile'];
+
+function isRoyaltyPerson(p) {
+  return (p && (p.category === 'kongehus' || p.party === 'Kongehuset'));
+}
+
+function personKindLabel(p) {
+  return isRoyaltyPerson(p) ? 'Kongehuset' : (p.party || '');
+}
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderSourceLinks(item) {
+  const links = [];
+  if (item.sourceUrl) {
+    const label = escapeHtml(item.source || 'Kilde');
+    links.push(`<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener" class="text-[#C8102E] underline underline-offset-2 hover:opacity-80" onclick="event.stopPropagation()">${label}</a>`);
+  } else if (item.source) {
+    links.push(`<span>${escapeHtml(item.source)}</span>`);
+  }
+  if (item.archiveUrl) {
+    links.push(`<a href="${escapeHtml(item.archiveUrl)}" target="_blank" rel="noopener" class="text-[#C8102E] underline underline-offset-2 hover:opacity-80" onclick="event.stopPropagation()">Arkiv</a>`);
+  }
+  return links.join(' · ');
+}
+
+function isWefAffiliation(aff) {
+  if (!aff) return false;
+  if (aff.type && WEF_TYPE_LABELS[aff.type]) return true;
+  const blob = `${aff.name || ''} ${aff.organization || ''} ${aff.role || ''}`.toLowerCase();
+  return /world economic forum|\bwef\b|young global|global shaper|global leaders for tomorrow|davos|schwab foundation/.test(blob);
+}
+
+function collectWefConnections() {
+  const rows = [];
+  (window.politicians || []).forEach(p => {
+    (p.affiliations || []).forEach(aff => {
+      if (!isWefAffiliation(aff)) return;
+      rows.push({
+        id: p.id,
+        name: p.name,
+        party: p.party,
+        category: p.category || '',
+        year: aff.year || '',
+        role: aff.role || '',
+        type: aff.type || '',
+        source: aff.source || '',
+        sourceUrl: aff.sourceUrl || '',
+        archiveUrl: aff.archiveUrl || '',
+        networkName: aff.name || aff.organization || ''
+      });
+    });
+  });
+  rows.sort((a, b) => a.name.localeCompare(b.name, 'da') || String(a.year).localeCompare(String(b.year), 'da'));
+  return rows;
+}
+
+function wefRowHtml(p, openPolitician) {
+  const kind = personKindLabel(p);
+  const badge = isRoyaltyPerson(p)
+    ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">Kongehuset</span>'
+    : '';
+  const sources = renderSourceLinks(p);
+  const click = openPolitician
+    ? `onclick="if (typeof window.closeNetworkModal === 'function') window.closeNetworkModal(); if (typeof window.closeNetworkDetailModal === 'function') window.closeNetworkDetailModal(); if (typeof window.closeAffiliationModal === 'function') window.closeAffiliationModal(); if (typeof window.showPoliticianModal === 'function') window.showPoliticianModal(${p.id})"`
+    : '';
+  const cursor = openPolitician ? 'cursor-pointer hover:border-[#C8102E]/30' : '';
+  return `
+    <div ${click} class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 p-4 border border-slate-200 dark:border-slate-700 rounded-2xl ${cursor}">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(p.name)}</div>
+          ${badge}
+        </div>
+        <div class="text-sm text-slate-500 dark:text-slate-400">${escapeHtml(kind)}${p.year ? ' · ' + escapeHtml(p.year) : ''}</div>
+        ${p.role ? `<div class="text-sm text-slate-600 dark:text-slate-300 mt-1">${escapeHtml(p.role)}</div>` : ''}
+        ${sources ? `<div class="text-xs mt-2">${sources}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderWefGroupedList(connections, openPolitician = true) {
+  const groups = {};
+  connections.forEach(row => {
+    const key = WEF_TYPE_LABELS[row.type] ? row.type : 'other';
+    (groups[key] = groups[key] || []).push(row);
+  });
+  const order = WEF_TYPE_ORDER.concat(Object.keys(groups).filter(k => !WEF_TYPE_ORDER.includes(k)));
+  let html = '';
+  order.forEach(key => {
+    const list = groups[key];
+    if (!list || !list.length) return;
+    const label = WEF_TYPE_LABELS[key] || 'Andre WEF-forbindelser';
+    html += `<h4 class="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mt-5 mb-3">${label}</h4>`;
+    html += `<div class="space-y-3">${list.map(p => wefRowHtml(p, openPolitician)).join('')}</div>`;
+  });
+  return html;
+}
+
+function renderWefDocumentedSection(container) {
+  if (!container) return;
+  const rows = collectWefConnections();
+  if (!rows.length) {
+    container.classList.add('hidden');
+    return;
+  }
+  container.classList.remove('hidden');
+  container.innerHTML = `
+    <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 md:p-8">
+      <div class="flex items-start gap-3 mb-2">
+        <div class="w-10 h-10 bg-[#C8102E] rounded-2xl flex items-center justify-center flex-shrink-0">
+          <i class="fa-solid fa-link text-white"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">World Economic Forum – dokumenterede forbindelser</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-1">Kun forbindelser med kilde. Gruppéringen følger typen: officiel titel, aftale som minister og deltagelse i Davos. Kongehuset er markeret særskilt og tæller ikke som politikere. Klik på et navn for at åbne profilen, og brug kildelinket ved hver påstand.</p>
+        </div>
+      </div>
+      ${renderWefGroupedList(rows, true)}
+    </div>`;
+}
+
+window.WEF_TYPE_LABELS = WEF_TYPE_LABELS;
+window.isRoyaltyPerson = isRoyaltyPerson;
+window.personKindLabel = personKindLabel;
+window.renderSourceLinks = renderSourceLinks;
+window.isWefAffiliation = isWefAffiliation;
+window.collectWefConnections = collectWefConnections;
+window.renderWefGroupedList = renderWefGroupedList;
+window.renderWefDocumentedSection = renderWefDocumentedSection;
+window.wefRowHtml = wefRowHtml;

@@ -1,22 +1,20 @@
 {
   "affiliations": [
     {
-      "name": "Young Global Leaders",
-      "organization": "World Economic Forum (WEF)",
-      "year": "2009",
-      "role": "Young Global Leader"
-    },
-    {
-      "name": "Global Shapers Hub",
-      "organization": "World Economic Forum (WEF)",
-      "year": "2011-2013",
-      "role": "Global Shaper"
-    },
-    {
       "name": "Bilderberg-gruppen",
       "organization": "Bilderberg Meetings",
       "year": "2023",
       "role": "Deltager"
+    },
+    {
+      "name": "WEF-personprofil",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2021–2024",
+      "role": "Havde en personprofil på weforum.org (titel: Minister of Employment). Profilen nævnte ikke Young Global Leader og er senere fjernet.",
+      "type": "wef_profile",
+      "source": "Wayback, 8. april 2021",
+      "sourceUrl": "https://web.archive.org/web/20210408025644/https://www.weforum.org/people/mette-frederiksen",
+      "archiveUrl": "https://web.archive.org/web/20241208224505/https://www.weforum.org/people/mette-frederiksen"
     }
   ]
 }

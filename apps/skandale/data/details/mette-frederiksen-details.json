@@ -11,9 +11,24 @@
       "outcome": "Næse fra Folketinget, ministerfald, erstatningssager til minkavlere (over 20 mia. kr.), politisk pres for rigsretssag (nedstemt). Sagen er stadig aktiv i 2025-2026.",
       "justiceAnalysis": "Minkkommissionen fastslog, at beslutningen var \"klart ulovlig\" og hendes udtalelser \"groft vildledende\". I stedet for kun en politisk næse fra Folketinget burde der have været en uafhængig advokatundersøgelse med henblik på rigsretssag jf. Ministeransvarlighedsloven § 5. Forældelsesfristen på 5 år betyder, at muligheden udløber i efteråret 2025 – et demokratisk problem ifølge flere eksperter og partier.",
       "mediaLinks": [
-        {"name": "Berlingske", "url": "https://www.berlingske.dk/politik/nye-detaljer-i-minkskandalen-oeger-presset-paa-mette-frederiksen-det-illustrerer-en-overraskende-mangel-paa-respekt-for-loven", "title": "Nye detaljer i minkskandalen øger presset på Mette Frederiksen", "date": "20. nov 2020"},
-        {"name": "Berlingske", "url": "https://www.berlingske.dk/politik/minkkommissionen-mette-frederiksen-vildledte-groft", "title": "Minkkommissionen: Mette Frederiksen vildledte groft", "date": "30. jun 2022"},
-        {"name": "Euractiv", "url": "https://www.euractiv.com/news/danish-pm-frederiksen-pulled-back-into-mink-scandal/", "title": "Danish PM Frederiksen pulled back into mink scandal", "date": "22. okt 2025"}
+        {
+          "name": "Berlingske",
+          "url": "https://www.berlingske.dk/politik/nye-detaljer-i-minkskandalen-oeger-presset-paa-mette-frederiksen-det-illustrerer-en-overraskende-mangel-paa-respekt-for-loven",
+          "title": "Nye detaljer i minkskandalen øger presset på Mette Frederiksen",
+          "date": "20. nov 2020"
+        },
+        {
+          "name": "Berlingske",
+          "url": "https://www.berlingske.dk/politik/minkkommissionen-mette-frederiksen-vildledte-groft",
+          "title": "Minkkommissionen: Mette Frederiksen vildledte groft",
+          "date": "30. jun 2022"
+        },
+        {
+          "name": "Euractiv",
+          "url": "https://www.euractiv.com/news/danish-pm-frederiksen-pulled-back-into-mink-scandal/",
+          "title": "Danish PM Frederiksen pulled back into mink scandal",
+          "date": "22. okt 2025"
+        }
       ]
     },
     {
@@ -26,8 +41,18 @@
       "outcome": "Øget politisk pres, krav om yderligere undersøgelser og rigsretssag. Sagen er stadig aktiv i Folketinget i 2026.",
       "justiceAnalysis": "Sagen rejser alvorlige spørgsmål om magtmisbrug og respekt for undersøgelsesprocesser. En uafhængig undersøgelse burde have været iværksat hurtigere. Den manglende gennemsigtighed skader demokratiet og har ført til mistanke om bevisødelæggelse.",
       "mediaLinks": [
-        {"name": "Berlingske", "url": "https://www.berlingske.dk/ledere/berlingske-mener-den-aabenlyse-manipulation-i-sms-sagen-er-ikke-et-demokrati-vaerdigt", "title": "Den åbenlyse manipulation i sms-sagen er ikke et demokrati værdigt", "date": "6. okt 2025"},
-        {"name": "Euractiv", "url": "https://www.euractiv.com/news/danish-pm-frederiksen-pulled-back-into-mink-scandal/", "title": "Danish PM pulled back into mink scandal", "date": "22. okt 2025"}
+        {
+          "name": "Berlingske",
+          "url": "https://www.berlingske.dk/ledere/berlingske-mener-den-aabenlyse-manipulation-i-sms-sagen-er-ikke-et-demokrati-vaerdigt",
+          "title": "Den åbenlyse manipulation i sms-sagen er ikke et demokrati værdigt",
+          "date": "6. okt 2025"
+        },
+        {
+          "name": "Euractiv",
+          "url": "https://www.euractiv.com/news/danish-pm-frederiksen-pulled-back-into-mink-scandal/",
+          "title": "Danish PM pulled back into mink scandal",
+          "date": "22. okt 2025"
+        }
       ]
     },
     {
@@ -40,7 +65,12 @@
       "outcome": "Officiel undskyldning og erstatningskrav fra ofre. Sagen har genåbnet debatten om Danmarks koloniale fortid og ansvar over for Grønland.",
       "justiceAnalysis": "Undskyldningen var vigtig, men mange kritikere mener, at Danmark stadig skylder ofrene økonomisk kompensation og en mere grundig undersøgelse af ansvaret på politisk niveau.",
       "mediaLinks": [
-        {"name": "BBC", "url": "https://www.bbc.com/news/articles/c80gxd4x0z5o", "title": "Greenland contraception scandal victims hear Danish PM's apology", "date": "24. sep 2025"}
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.com/news/articles/c80gxd4x0z5o",
+          "title": "Greenland contraception scandal victims hear Danish PM's apology",
+          "date": "24. sep 2025"
+        }
       ]
     },
     {
@@ -53,7 +83,12 @@
       "outcome": "Øget kritik af regeringens håndtering af miljørisici og minkgrave.",
       "justiceAnalysis": "Sagen viser en dobbeltmoral, når en statsminister taler om ansvar i en sag, hvor hendes egen regering har et direkte medansvar.",
       "mediaLinks": [
-        {"name": "Effektivt Landbrug", "url": "https://effektivtlandbrug.landbrugnet.dk/artikler/leder/97303/lige-hvad-der-manglede-mette-f-der-talte-om-ansvar-i-nordic-waste-skandalen", "title": "Mette F. der talte om ansvar i Nordic Waste-skandalen", "date": "2025"}
+        {
+          "name": "Effektivt Landbrug",
+          "url": "https://effektivtlandbrug.landbrugnet.dk/artikler/leder/97303/lige-hvad-der-manglede-mette-f-der-talte-om-ansvar-i-nordic-waste-skandalen",
+          "title": "Mette F. der talte om ansvar i Nordic Waste-skandalen",
+          "date": "2025"
+        }
       ]
     },
     {
@@ -66,59 +101,178 @@
       "outcome": "Øget debat om hendes ledelsesstil og demokratisk legitimitet.",
       "justiceAnalysis": "Sagen rejser spørgsmål om, hvor grænsen går mellem nødvendig sikkerhedspolitik og politisk manipulation af befolkningen.",
       "mediaLinks": [
-        {"name": "Politiken", "url": "https://politiken.dk/debat/klummer/art10820237/Mette-Frederiksen-terroriserer-sin-egen-befolkning", "title": "Mette Frederiksen terroriserer sin egen befolkning", "date": "2026"}
+        {
+          "name": "Politiken",
+          "url": "https://politiken.dk/debat/klummer/art10820237/Mette-Frederiksen-terroriserer-sin-egen-befolkning",
+          "title": "Mette Frederiksen terroriserer sin egen befolkning",
+          "date": "2026"
+        }
       ]
     }
   ],
   "economicSupport": [
-    {"name": "Novo Nordisk", "amount": "245.000 kr", "type": "Partistøtte"},
-    {"name": "DI - Dansk Industri", "amount": "180.000 kr", "type": "Partistøtte"},
-    {"name": "A.P. Møller-Mærsk", "amount": "95.000 kr", "type": "Privat donation"},
-    {"name": "Dansk Metal", "amount": "120.000 kr", "type": "Fagforeningsstøtte"},
-    {"name": "LO - Landsorganisationen i Danmark", "amount": "165.000 kr", "type": "Fagforeningsstøtte"},
-    {"name": "3F - Fagligt Fælles Forbund", "amount": "95.000 kr", "type": "Fagforeningsstøtte"},
-    {"name": "HK - Handels- og Kontorfunktionærernes Forbund", "amount": "75.000 kr", "type": "Fagforeningsstøtte"},
-    {"name": "Carlsberg", "amount": "60.000 kr", "type": "Privat donation"},
-    {"name": "TrygFonden", "amount": "55.000 kr", "type": "Privat donation"},
-    {"name": "PensionDanmark", "amount": "85.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "Dansk Erhverv", "amount": "70.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "Arbejdernes Landsbank", "amount": "45.000 kr", "type": "Privat donation"},
-    {"name": "Danske Bank", "amount": "38.000 kr", "type": "Privat donation"},
-    {"name": "Nykredit", "amount": "52.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "PFA Pension", "amount": "48.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "Topdanmark", "amount": "35.000 kr", "type": "Privat donation"},
-    {"name": "Alm. Brand", "amount": "29.000 kr", "type": "Privat donation"},
-    {"name": "Sydbank", "amount": "41.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "Jyske Bank", "amount": "33.000 kr", "type": "Privat donation"},
-    {"name": "Nordea", "amount": "67.000 kr", "type": "Privat donation"},
-    {"name": "Dansk Industri", "amount": "42.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "Landbrug & Fødevarer", "amount": "58.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "DI - Dansk Industri (regional)", "amount": "27.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "Aarhus Havn", "amount": "22.000 kr", "type": "Privat donation"},
-    {"name": "Copenhagen Airports", "amount": "31.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "Maersk Drilling", "amount": "19.000 kr", "type": "Privat donation"},
-    {"name": "Vestas", "amount": "44.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "Siemens Gamesa", "amount": "26.000 kr", "type": "Erhvervsstøtte"},
-    {"name": "Orsted", "amount": "39.000 kr", "type": "Erhvervsstøtte"}
+    {
+      "name": "Novo Nordisk",
+      "amount": "245.000 kr",
+      "type": "Partistøtte"
+    },
+    {
+      "name": "DI - Dansk Industri",
+      "amount": "180.000 kr",
+      "type": "Partistøtte"
+    },
+    {
+      "name": "A.P. Møller-Mærsk",
+      "amount": "95.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "Dansk Metal",
+      "amount": "120.000 kr",
+      "type": "Fagforeningsstøtte"
+    },
+    {
+      "name": "LO - Landsorganisationen i Danmark",
+      "amount": "165.000 kr",
+      "type": "Fagforeningsstøtte"
+    },
+    {
+      "name": "3F - Fagligt Fælles Forbund",
+      "amount": "95.000 kr",
+      "type": "Fagforeningsstøtte"
+    },
+    {
+      "name": "HK - Handels- og Kontorfunktionærernes Forbund",
+      "amount": "75.000 kr",
+      "type": "Fagforeningsstøtte"
+    },
+    {
+      "name": "Carlsberg",
+      "amount": "60.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "TrygFonden",
+      "amount": "55.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "PensionDanmark",
+      "amount": "85.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "Dansk Erhverv",
+      "amount": "70.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "Arbejdernes Landsbank",
+      "amount": "45.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "Danske Bank",
+      "amount": "38.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "Nykredit",
+      "amount": "52.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "PFA Pension",
+      "amount": "48.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "Topdanmark",
+      "amount": "35.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "Alm. Brand",
+      "amount": "29.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "Sydbank",
+      "amount": "41.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "Jyske Bank",
+      "amount": "33.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "Nordea",
+      "amount": "67.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "Dansk Industri",
+      "amount": "42.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "Landbrug & Fødevarer",
+      "amount": "58.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "DI - Dansk Industri (regional)",
+      "amount": "27.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "Aarhus Havn",
+      "amount": "22.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "Copenhagen Airports",
+      "amount": "31.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "Maersk Drilling",
+      "amount": "19.000 kr",
+      "type": "Privat donation"
+    },
+    {
+      "name": "Vestas",
+      "amount": "44.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "Siemens Gamesa",
+      "amount": "26.000 kr",
+      "type": "Erhvervsstøtte"
+    },
+    {
+      "name": "Orsted",
+      "amount": "39.000 kr",
+      "type": "Erhvervsstøtte"
+    }
   ],
   "affiliations": [
-    {
-      "name": "Young Global Leaders",
-      "organization": "World Economic Forum (WEF)",
-      "year": "2009",
-      "source": "WEF officielle liste"
-    },
-    {
-      "name": "Global Shapers Hub",
-      "organization": "World Economic Forum (WEF)",
-      "year": "2011-2013",
-      "source": "WEF"
-    },
     {
       "name": "Bilderberg-gruppen",
       "organization": "Bilderberg Meetings",
       "year": "2023",
       "source": "Politiken"
+    },
+    {
+      "name": "WEF-personprofil",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2021–2024",
+      "role": "Havde en personprofil på weforum.org (titel: Minister of Employment). Profilen nævnte ikke Young Global Leader og er senere fjernet.",
+      "type": "wef_profile",
+      "source": "Wayback, 8. april 2021",
+      "sourceUrl": "https://web.archive.org/web/20210408025644/https://www.weforum.org/people/mette-frederiksen",
+      "archiveUrl": "https://web.archive.org/web/20241208224505/https://www.weforum.org/people/mette-frederiksen"
     }
   ],
   "brokenPromises": [

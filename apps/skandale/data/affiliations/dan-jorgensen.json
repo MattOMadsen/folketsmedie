@@ -1,16 +1,20 @@
 {
   "affiliations": [
     {
-      "name": "World Economic Forum (WEF)",
-      "organization": "World Economic Forum",
-      "year": "2022-",
-      "role": "First Movers Coalition (offentlig WEF-deltagelse)"
-    },
-    {
       "name": "Nordic Council",
       "organization": "Nordic Council of Ministers",
       "year": "2019-2022",
       "role": "Minister for nordisk samarbejde"
+    },
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2025",
+      "role": "Deltager i Davos som EU-kommissær",
+      "type": "davos_participant",
+      "source": "Europa-Kommissionen, 17. januar 2025",
+      "sourceUrl": "https://enlargement.ec.europa.eu/news/president-von-der-leyen-and-members-college-participate-world-economic-forums-annual-meeting-davos-2025-01-17_en",
+      "archiveUrl": "https://web.archive.org/web/*/https://enlargement.ec.europa.eu/news/president-von-der-leyen-and-members-college-participate-world-economic-forums-annual-meeting-davos-2025-01-17_en"
     }
   ]
 }

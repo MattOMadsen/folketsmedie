@@ -1,24 +1,6 @@
 {
   "affiliations": [
     {
-      "name": "Young Global Leaders",
-      "organization": "World Economic Forum (WEF)",
-      "year": "2013",
-      "role": "Young Global Leader"
-    },
-    {
-      "name": "Taskforce for Cirkulær Økonomi",
-      "organization": "World Economic Forum (WEF)",
-      "year": "2014-",
-      "role": "Co-Chair"
-    },
-    {
-      "name": "Future of Urban Development & Services",
-      "organization": "World Economic Forum (WEF)",
-      "year": "2014-",
-      "role": "Advisory Board"
-    },
-    {
       "name": "40 under 40 European Young Leaders",
       "organization": "Friends of Europe",
       "year": "2012",
@@ -35,6 +17,36 @@
       "organization": "UNICEF",
       "year": "2016-",
       "role": "Præsidie"
+    },
+    {
+      "name": "Young Global Leaders",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2013",
+      "role": "Young Global Leader",
+      "type": "official_title",
+      "source": "Officiel WEF YGL-liste 2013",
+      "sourceUrl": "https://www.weforum.org/people/ida-auken",
+      "archiveUrl": "https://web.archive.org/web/20130510203214/http://www3.weforum.org/docs/YGL13/WEF_YGL13_Honourees.pdf"
+    },
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2013",
+      "role": "Deltager i Davos som miljøminister",
+      "type": "davos_participant",
+      "source": "WEF-deltagerliste AM13",
+      "sourceUrl": "https://smartcdn.gprod.postmedia.digital/calgaryherald/wp-content/uploads/2013/01/wef_am13_participants_34ezx6jlxk.pdf",
+      "archiveUrl": "https://web.archive.org/web/*/https://www3.weforum.org/docs/AM13/wef_am13_participants.pdf"
+    },
+    {
+      "name": "Agenda Contributor",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2016",
+      "role": "Forfatter til \"Welcome to 2030\"",
+      "type": "official_title",
+      "source": "WEF, Welcome to 2030, november 2016",
+      "sourceUrl": "https://www.weforum.org/stories/2016/11/welcome-to-2030-i-own-nothing-and-have-no-privacy/",
+      "archiveUrl": "https://web.archive.org/web/20201120034201/https://www.weforum.org/agenda/2016/11/shopping-i-can-t-really-remember-what-that-is/"
     }
   ]
 }
