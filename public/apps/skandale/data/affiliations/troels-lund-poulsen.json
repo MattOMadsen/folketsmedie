@@ -11,6 +11,16 @@
       "organization": "European People's Party",
       "year": "2001-",
       "role": "Venstre i europæisk borgerlig partifamilie"
+    },
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2019",
+      "role": "Gæstetaler i Davos som beskæftigelsesminister",
+      "type": "davos_participant",
+      "source": "Beskæftigelsesministeriet, 20. januar 2019",
+      "sourceUrl": "https://bm.dk/nyheder/pressemeddelelser/2019/01/troels-lund-poulsen-taler-ved-flere-debatter-til-world-economic-forum/",
+      "archiveUrl": "https://web.archive.org/web/*/https://bm.dk/nyheder/pressemeddelelser/2019/01/troels-lund-poulsen-taler-ved-flere-debatter-til-world-economic-forum/"
     }
   ]
 }

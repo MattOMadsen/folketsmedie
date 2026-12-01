@@ -2,6 +2,17 @@
   "id": 7,
   "name": "Anders Fogh Rasmussen",
   "bio": "Tidligere statsminister for Venstre (2001-2009). Senere generalsekretær for NATO. Kendt for 'Fogh-regeringerne' og Danmarks deltagelse i Irak-krigen.",
-  "affiliations": [],
+  "affiliations": [
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2009",
+      "role": "Deltager i Davos som statsminister",
+      "type": "davos_participant",
+      "source": "Statsministeriet, tirsdagspressemøde 27. januar 2009",
+      "sourceUrl": "https://stm.dk/presse/pressemoedearkiv/tirsdagspressemoede-den-27-januar-2009/",
+      "archiveUrl": "https://web.archive.org/web/*/https://stm.dk/presse/pressemoedearkiv/tirsdagspressemoede-den-27-januar-2009/"
+    }
+  ],
   "timeline": "1980'erne – Begyndte i Venstres Ungdom.\n1990'erne – Valgt til Folketinget.\n2001-2009 – Statsminister.\n2009-2014 – Generalsekretær for NATO.\n2014- – Senior Advisor og internationalt arbejde."
 }

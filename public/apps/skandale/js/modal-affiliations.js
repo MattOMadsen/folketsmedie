@@ -27,13 +27,16 @@ async function showAffiliationModal(affiliationName, organization = '') {
         <div class="px-8 pt-8 pb-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
           <div>
             <h3 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">${displayName}</h3>
-            <p class="text-slate-500 dark:text-slate-400 mt-1">${matchingPoliticians.length} politikere med samme tilknytning</p>
+            <p class="text-slate-500 dark:text-slate-400 mt-1">${matchingPoliticians.length} personer med samme tilknytning</p>
           </div>
           <button onclick="closeAffiliationModal()" class="text-3xl text-slate-400 hover:text-slate-600 dark:hover:text-white">×</button>
         </div>
 
         <div class="p-8 overflow-y-auto max-h-[calc(85vh-120px)] space-y-3">
-          ${matchingPoliticians.map(p => `
+          ${
+            matchingPoliticians.some(p => p.type && window.WEF_TYPE_LABELS && window.WEF_TYPE_LABELS[p.type]) && typeof window.renderWefGroupedList === 'function'
+              ? window.renderWefGroupedList(matchingPoliticians, true)
+              : matchingPoliticians.map(p => `
             <div onclick="closeAffiliationModal(); showPoliticianModal(${p.id});"
                  class="flex items-center gap-x-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-[#C8102E] hover:bg-slate-50 dark:hover:bg-slate-700/50 cursor-pointer transition-all">
               <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-xl font-bold flex-shrink-0"
@@ -41,8 +44,9 @@ async function showAffiliationModal(affiliationName, organization = '') {
                 ${p.name.split(' ').map(n => n[0]).join('')}
               </div>
               <div class="flex-1 min-w-0">
-                <div class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">${p.name}</div>
-                <div class="text-sm text-slate-500 dark:text-slate-400">${p.party || ''}${p.year ? ` • ${p.year}` : ''}${p.role ? ` • ${p.role}` : ''}</div>
+                <div class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">${p.name}${typeof window.isRoyaltyPerson === 'function' && window.isRoyaltyPerson(p) ? ' <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 align-middle">Kongehuset</span>' : ''}</div>
+                <div class="text-sm text-slate-500 dark:text-slate-400">${(typeof window.personKindLabel === 'function' ? window.personKindLabel(p) : (p.party || ''))}${p.year ? ` • ${p.year}` : ''}${p.role ? ` • ${p.role}` : ''}</div>
+                ${typeof window.renderSourceLinks === 'function' && (p.sourceUrl || p.archiveUrl) ? `<div class="text-xs mt-1">${window.renderSourceLinks(p)}</div>` : ''}
               </div>
               <div class="text-[#C8102E]">
                 <i class="fa-solid fa-chevron-right text-xl"></i>

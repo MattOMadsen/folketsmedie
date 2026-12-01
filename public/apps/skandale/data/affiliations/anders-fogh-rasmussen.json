@@ -13,12 +13,6 @@
       "role": "Deltager"
     },
     {
-      "name": "World Economic Forum (WEF)",
-      "organization": "World Economic Forum",
-      "year": "2004–2023",
-      "role": "Participant & Speaker"
-    },
-    {
       "name": "Transatlantic Policy Network (TPN)",
       "organization": "Transatlantic Policy Network",
       "year": "2010–2024",
@@ -35,6 +29,16 @@
       "organization": "Global Citizen",
       "year": "2016–2024",
       "role": "Advocate & Speaker"
+    },
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2009",
+      "role": "Deltager i Davos som statsminister",
+      "type": "davos_participant",
+      "source": "Statsministeriet, tirsdagspressemøde 27. januar 2009",
+      "sourceUrl": "https://stm.dk/presse/pressemoedearkiv/tirsdagspressemoede-den-27-januar-2009/",
+      "archiveUrl": "https://web.archive.org/web/*/https://stm.dk/presse/pressemoedearkiv/tirsdagspressemoede-den-27-januar-2009/"
     }
   ]
 }

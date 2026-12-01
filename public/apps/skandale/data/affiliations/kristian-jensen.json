@@ -1,0 +1,34 @@
+{
+  "affiliations": [
+    {
+      "name": "Samarbejdsaftale med WEF",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2018",
+      "role": "Underskrev som finansminister regeringens MoU med WEF i Davos 25. januar 2018",
+      "type": "minister_agreement",
+      "source": "Regeringen.dk, 25. januar 2018",
+      "sourceUrl": "https://regeringen.dk/aktuelt/nyheder/2018/danmark-underskriver-samarbejdsaftale-med-world-economic-forum/",
+      "archiveUrl": "https://web.archive.org/web/*/https://regeringen.dk/aktuelt/nyheder/2018/danmark-underskriver-samarbejdsaftale-med-world-economic-forum/"
+    },
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2017",
+      "role": "Deltager i Davos som finansminister",
+      "type": "davos_participant",
+      "source": "WEF public figures-liste AM17",
+      "sourceUrl": "https://www3.weforum.org/docs/Media/AM17/AM17_Public_Figures_10.01.2017.pdf",
+      "archiveUrl": "https://web.archive.org/web/*/https://www3.weforum.org/docs/Media/AM17/AM17_Public_Figures_10.01.2017.pdf"
+    },
+    {
+      "name": "World Economic Forum Annual Meeting",
+      "organization": "World Economic Forum (WEF)",
+      "year": "2019",
+      "role": "Repræsenterede regeringen i Davos som finansminister",
+      "type": "davos_participant",
+      "source": "Beskæftigelsesministeriet, 20. januar 2019",
+      "sourceUrl": "https://bm.dk/nyheder/pressemeddelelser/2019/01/troels-lund-poulsen-taler-ved-flere-debatter-til-world-economic-forum/",
+      "archiveUrl": "https://web.archive.org/web/*/https://bm.dk/nyheder/pressemeddelelser/2019/01/troels-lund-poulsen-taler-ved-flere-debatter-til-world-economic-forum/"
+    }
+  ]
+}
