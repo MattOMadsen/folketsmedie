@@ -25,6 +25,7 @@ Mål: artikler der lyder som **Folkets Medie** — skarpe, kildenære, fra folke
    - links til kilder og til de omtalte på X
    - gerne et kort, relevant videoklip (ikke nødvendigvis hele mødet)
    - HTML i `export.json`, featured absolut + lokal sti, så build + `gh-pages`
+8. **Artikler må ikke underminere sig selv (Matt, 5. dec. 2026).** Artikler må ikke underminere sig selv med stablede forbehold som "filerne viser ikke …" eller en afsluttende liste over hvad der ikke er bevist. Skriv dokumenterede fakta direkte; præcision ligger i verberne (fx "bad om", "planlagde", "skulle gives til") på stedet.
 
 ---
 
