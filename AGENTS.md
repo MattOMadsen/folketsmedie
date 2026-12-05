@@ -27,6 +27,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 - **Kladde først.** Vis den færdige artikel her i chatten, altid sammen med det faktiske featured-billede, ikke kun en beskrivelse (Matt, 30. nov. 2026). Udgiv aldrig før han har læst og godkendt.
 - **Research først.** Tjek datoer, citater, myndighedstekster og X-kilder. Ingen gætteri, ingen «tre ting på én gang» hvis det ikke er sandt.
+- **Artikler må ikke underminere sig selv (Matt, 5. dec. 2026).** Artikler må ikke underminere sig selv med stablede forbehold som "filerne viser ikke …" eller en afsluttende liste over hvad der ikke er bevist. Skriv dokumenterede fakta direkte; præcision ligger i verberne (fx "bad om", "planlagde", "skulle gives til") på stedet.
 - **Ved udgivelse (efter ok):** billeder der passer, lokale featured-filer, links til kilder og til navngivne personer på X, gerne relevant kort video. Deploy til `gh-pages`.
 - **Billeder skal ligne historien (15. aug. 2026).** Ikke det samme skrivebord med en stak papir igen. Colombia = Andes/grænse/kartel-rute. Mexico = Rio Grande/hegn. FBI-dokumenter må gerne være arkiv — men kun når artiklen *er* papirer. Ingen navngivne ansigter uden rigtigt foto. Ingen ulæselig tekst på billedet.
 - **Når Matt siger hvordan noget skal være:** skriv det ind i denne fil og i `docs/ARTIKEL-GUIDE.md` med det samme.
