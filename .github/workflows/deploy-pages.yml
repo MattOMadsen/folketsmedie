@@ -1,4 +1,7 @@
 name: Udgiv til GitHub Pages
+# Navnet bruges af admin (app.js workflowIsOurs). Workflowet udgiver to steder:
+#   job deploy:     gh-pages (gammel adresse og fyld-kilde for alt uden for Astro-bygget)
+#   job cloudflare: Cloudflare Pages https://folketsmedie.pages.dev (ny adresse, rod /)
 
 on:
   push:
@@ -8,6 +11,8 @@ on:
       - "public/**"
       - "src/**"
       - "scripts/deploy-pages-action.sh"
+      - "scripts/build-cloudflare.sh"
+      - "scripts/cf-rewrite-paths.py"
       - "package.json"
       - "package-lock.json"
       - "astro.config.mjs"
@@ -58,3 +63,49 @@ jobs:
           LIVE_DIR: ${{ github.workspace }}/live-pages
           COMMIT_MSG: "Deploy: automatisk udgivelse fra main (${{ github.sha }})"
         run: bash src-main/scripts/deploy-pages-action.sh
+
+  cloudflare:
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 8fd1cb006f8480417189ba3dd644bc47
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src-main
+
+      - name: Checkout gh-pages (efter deploy-jobbet)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: live-pages
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: src-main/package-lock.json
+
+      - name: Byg til Cloudflare (rod /)
+        working-directory: src-main
+        env:
+          LIVE_DIR: ${{ github.workspace }}/live-pages
+          OUT_DIR: ${{ github.workspace }}/dist-cf
+        run: |
+          npm ci
+          bash scripts/build-cloudflare.sh
+
+      - name: Udgiv på Cloudflare Pages
+        working-directory: src-main
+        run: |
+          if [[ -z "${CLOUDFLARE_API_TOKEN}" ]]; then
+            echo "::warning::Secret CLOUDFLARE_API_TOKEN mangler. Cloudflare Pages er ikke opdateret."
+            exit 0
+          fi
+          npx --yes wrangler@4 pages deploy "${{ github.workspace }}/dist-cf" \
+            --project-name folketsmedie --branch main \
+            --commit-hash "${{ github.sha }}" --commit-message "Deploy fra main" --commit-dirty=true

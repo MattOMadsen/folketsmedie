@@ -3,7 +3,8 @@
 Note til redaktion, frivillige og AI-assistenter.  
 Mål: artikler der lyder som **Folkets Medie** — skarpe, kildenære, fra folket til folket — og som virker teknisk i det statiske arkiv (GitHub Pages).
 
-**Live:** https://mattomadsen.github.io/folketsmedie/
+**Live (ny adresse fra 8. dec. 2026):** https://folketsmedie.pages.dev/ (Cloudflare Pages, rod `/`).  
+**Gammel adresse:** https://mattomadsen.github.io/folketsmedie/ virker stadig og sender videre, når flytningen er færdig. Skriv stadig `/folketsmedie/...` i artikel-HTML; Cloudflare-bygget retter stierne. Deploy sker fra `main` via workflowet (gh-pages + Cloudflare). Se AGENTS.md › Deploy.
 
 ---
 

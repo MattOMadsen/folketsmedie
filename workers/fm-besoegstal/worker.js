@@ -1,10 +1,10 @@
 // fm-besoegstal: live besøgstal fra GoatCounter til Folkets Medie admin.
 // GoatCounter-nøglen ligger som Worker-secret GOATCOUNTER_KEY (kun læse-ret).
-// Kun GET. CORS kun for https://mattomadsen.github.io. Svar caches 60 s.
+// Kun GET. CORS kun for https://folketsmedie.pages.dev og https://mattomadsen.github.io. Svar caches 60 s.
 
 const API = 'https://folketsmedie.goatcounter.com/api/v0';
 const ALL_TIME_START = '2020-01-01T00:00:00Z';
-const ALLOWED_ORIGIN = 'https://mattomadsen.github.io';
+const ALLOWED_ORIGINS = ['https://folketsmedie.pages.dev', 'https://mattomadsen.github.io'];
 const TZ = 'Europe/Copenhagen';
 const CACHE_SECONDS = 60;
 
@@ -143,8 +143,8 @@ async function buildStats(key) {
 
 function corsHeaders(origin) {
   const h = { Vary: 'Origin' };
-  if (origin === ALLOWED_ORIGIN) {
-    h['Access-Control-Allow-Origin'] = ALLOWED_ORIGIN;
+  if (ALLOWED_ORIGINS.includes(origin)) {
+    h['Access-Control-Allow-Origin'] = origin;
     h['Access-Control-Allow-Methods'] = 'GET, OPTIONS';
     h['Access-Control-Max-Age'] = '86400';
   }

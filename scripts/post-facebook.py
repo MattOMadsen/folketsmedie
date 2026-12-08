@@ -22,7 +22,23 @@ ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = Path.home() / ".folketsmedie" / "facebook.env"
 POSTED = ROOT / "data" / "facebook-posted.json"
 EXPORT = ROOT / "data" / "export.json"
-SITE = "https://mattomadsen.github.io/folketsmedie"
+# Ny vært først (Cloudflare Pages). Gammel vært bruges kun, hvis artiklen ikke er på den nye endnu.
+SITE = os.environ.get("FM_SITE_URL", "https://folketsmedie.pages.dev").rstrip("/")
+OLD_SITE = "https://mattomadsen.github.io/folketsmedie"
+
+
+def article_url(slug: str) -> str:
+    import urllib.request
+
+    url = f"{SITE}/artikel/{slug}/"
+    try:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=15) as res:
+            if res.status == 200:
+                return url
+    except Exception:
+        pass
+    return f"{OLD_SITE}/artikel/{slug}/"
 
 
 def load_env() -> dict[str, str]:
@@ -101,7 +117,7 @@ def main() -> int:
         print(f"facebook: {slug} er allerede slået op")
         return 0
 
-    url = f"{SITE}/artikel/{slug}/"
+    url = article_url(slug)
     excerpt = (art.get("excerpt") or "").strip()
     message = art["title"] if not excerpt else f"{art['title']}\n\n{excerpt}"
     message = f"{message}\n\nLæs mere her:\n{url}"
