@@ -1,7 +1,15 @@
 ## Deploy
 
-After source changes that should be public: build and push `gh-pages`.
-The live site is GitHub Pages from `gh-pages`, not `main`.
+**Hosting (Matt, 8. dec. 2026): Folkets Medie flytter fra GitHub Pages til Cloudflare Pages.**
+- Ny adresse: https://folketsmedie.pages.dev/ (rod `/`, indtil Matt køber et domæne). Cloudflare-projekt: `folketsmedie`.
+- Gammel adresse https://mattomadsen.github.io/folketsmedie/ skal blive ved med at virke. Når repoet bliver privat, overtager brugersitet `MattOMadsen/MattOMadsen.github.io` stien `/folketsmedie/` med videresendelsessider (en pr. side + `404.html`), som sender til samme side på den nye adresse.
+- Ét workflow udgiver begge steder: `.github/workflows/deploy-pages.yml` (navnet "Udgiv til GitHub Pages" bruges af admin). Job `deploy` lægger som før ud på `gh-pages` (stadig fyld-kilde for admin/, apps/, skandale/, quiz/, stats/ og gamle artikler). Job `cloudflare` kører `scripts/build-cloudflare.sh` og `wrangler pages deploy`. Kræver repo-secret `CLOUDFLARE_API_TOKEN`.
+- `scripts/build-cloudflare.sh` bygger med rod `/`, fylder ind fra `gh-pages` (intet slettes), retter `/folketsmedie/`-stier og github.io-links (`scripts/cf-rewrite-paths.py`), skriver `_redirects` (`/folketsmedie/*` → `/:splat`) og afbryder, hvis artikeltallet er lavere end på `gh-pages`.
+- Manuel udgivelse fra boksen: `LIVE_DIR=<gh-pages-checkout> bash scripts/build-cloudflare.sh && npx wrangler pages deploy dist-cf --project-name folketsmedie --branch main`.
+- Besøgstal: Worker `fm-besoegstal` (https://fm-besoegstal.spilmester.workers.dev, kode i `workers/fm-besoegstal/`). CORS kun for pages.dev og github.io.
+- I artikel-HTML skriver man stadig `/folketsmedie/...` for lokale billeder og links. Cloudflare-bygget retter dem selv.
+
+After source changes that should be public: push to `main`; the workflow builds and publishes `gh-pages` and Cloudflare Pages.
 Always deploy unless the user says not to.
 
 ```
