@@ -577,55 +577,109 @@
     return true;
   }
 
+  function slugFromPath(path) {
+    const found = String(path || '').match(/\/(?:artikel|skandale|skattejaegeren)\/([^/?#]+)/);
+    if (!found) return '';
+    try {
+      return decodeURIComponent(found[1].replace(/\/$/, ''));
+    } catch {
+      return found[1].replace(/\/$/, '');
+    }
+  }
+
+  function addHit(bySlug, path, count) {
+    const slug = slugFromPath(path);
+    if (!slug) return;
+    bySlug[slug] = (bySlug[slug] || 0) + Number(count || 0);
+  }
+
+  function formatUpdated(iso) {
+    const d = new Date(iso || '');
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleString('da-DK', {
+      timeZone: 'Europe/Copenhagen',
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+
+  // Besøgstal som GitHub Actions henter fra GoatCounter hver 6. time og lægger på sitet.
+  async function loadVisitsFromSite() {
+    const url = base.replace(/\/$/, '') + '/stats/besoeg.json?t=' + Date.now();
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('besøg');
+    const json = await res.json();
+    if (!json || typeof json.total !== 'number') throw new Error('besøg');
+    const bySlug = {};
+    for (const hit of Array.isArray(json.hits) ? json.hits : []) {
+      addHit(bySlug, hit.path, hit.count);
+    }
+    const when = formatUpdated(json.updated);
+    state.visits = {
+      mode: 'live',
+      total: Number(json.total || 0),
+      bySlug,
+      note: when ? 'Rigtige tal fra GoatCounter. Opdateret ' + when + '.' : 'Rigtige tal fra GoatCounter.',
+    };
+  }
+
+  // Direkte fra GoatCounter med nøgle tastet i menuen. Alle besøg siden 2020.
+  async function loadVisitsFromGoatCounter() {
+    const headers = {
+      Authorization: 'Bearer ' + state.gcKey,
+      Accept: 'application/json',
+    };
+    const api = 'https://folketsmedie.goatcounter.com/api/v0';
+    const start = 'start=2020-01-01T00:00:00Z';
+    const totalRes = await fetch(api + '/stats/total?' + start, { headers });
+    if (!totalRes.ok) throw new Error('besøg');
+    const totalJson = await totalRes.json();
+    const bySlug = {};
+    const excluded = [];
+    for (let page = 0; page < 20; page += 1) {
+      let q = api + '/stats/hits?' + start + '&limit=100';
+      if (excluded.length) q += '&exclude_paths=' + excluded.join(',');
+      const res = await fetch(q, { headers });
+      if (!res.ok) throw new Error('besøg');
+      const json = await res.json();
+      const hits = Array.isArray(json.hits) ? json.hits : [];
+      let fresh = 0;
+      for (const hit of hits) {
+        if (hit.path_id != null && excluded.includes(hit.path_id)) continue;
+        if (hit.path_id != null) excluded.push(hit.path_id);
+        fresh += 1;
+        addHit(bySlug, hit.path, hit.count);
+      }
+      if (!json.more || !fresh) break;
+    }
+    state.visits = {
+      mode: 'live',
+      total: Number(totalJson.total ?? totalJson.total_utc ?? 0),
+      bySlug,
+      note: 'Rigtige tal fra GoatCounter, hentet med nøglen.',
+    };
+  }
+
   async function loadVisits() {
     if (state.demo) return;
-    if (!state.gcKey) {
-      state.visits = {
-        mode: 'example',
-        total: 12480,
-        bySlug: {},
-        note: 'Eksempeltal. Sæt nøglen i menuen for at hente de rigtige.',
-      };
-      return;
+    if (state.gcKey) {
+      try {
+        await loadVisitsFromGoatCounter();
+        return;
+      } catch {
+        /* falder tilbage til tallene på sitet */
+      }
     }
     try {
-      const headers = {
-        Authorization: `Bearer ${state.gcKey}`,
-        Accept: 'application/json',
-      };
-      const api = 'https://folketsmedie.goatcounter.com/api/v0';
-      const totalRes = await fetch(`${api}/stats/total`, { headers });
-      if (!totalRes.ok) throw new Error('besøg');
-      const totalJson = await totalRes.json();
-      const bySlug = {};
-      let offset = 0;
-      for (let page = 0; page < 6; page += 1) {
-        const res = await fetch(`${api}/stats/hits?limit=100&offset=${offset}`, { headers });
-        if (!res.ok) throw new Error('besøg');
-        const json = await res.json();
-        const hits = Array.isArray(json.hits) ? json.hits : [];
-        for (const hit of hits) {
-          const path = String(hit.path || '');
-          const found = path.match(/\/(?:artikel|skandale|skattejaegeren)\/([^/?#]+)/);
-          if (!found) continue;
-          const slug = decodeURIComponent(found[1].replace(/\/$/, ''));
-          bySlug[slug] = (bySlug[slug] || 0) + Number(hit.count || 0);
-        }
-        if (!json.more || !hits.length) break;
-        offset += hits.length;
-      }
-      state.visits = {
-        mode: 'live',
-        total: Number(totalJson.total ?? totalJson.total_utc ?? 0),
-        bySlug,
-        note: '',
-      };
+      await loadVisitsFromSite();
     } catch {
       state.visits = {
         mode: 'example',
         total: 12480,
         bySlug: {},
-        note: 'Tallene kunne ikke hentes her. Telefonen kan blokere goatcounter.com. Eksempeltal vises i stedet.',
+        note: 'Eksempeltal. Besøgstallene kunne ikke hentes lige nu.',
       };
     }
   }
@@ -793,10 +847,10 @@
           <a class="btn secondary" href="${esc(base + h.live)}" target="_blank" rel="noopener">Se siden</a>
           <button class="btn secondary" id="logout" type="button">Log ud</button>
           <div class="menu-key">
-            <label for="gc-key">Nøgle til besøgstal</label>
+            <label for="gc-key">Nøgle til besøgstal (valgfri)</label>
             <input id="gc-key" type="password" autocomplete="off" placeholder="Sættes én gang i browseren" value="${esc(state.gcKey)}">
             <button class="btn" id="gc-save" type="button">Hent tal</button>
-            <p class="hint">Nøglen bliver kun i denne browser.</p>
+            <p class="hint">Ikke nødvendig. Admin henter selv besøgstallene fra sitet.</p>
           </div>
         </div>
         <nav class="houses" aria-label="Vælg side">
@@ -2516,7 +2570,7 @@
       mode: 'example',
       total: 12480,
       bySlug: {},
-      note: 'Eksempeltal. Sæt nøglen i menuen, når denne browser kan hente de rigtige.',
+      note: 'Eksempeltal. Eksempelvisningen henter ingen besøgstal.',
     };
     render();
   } else if (state.token) {

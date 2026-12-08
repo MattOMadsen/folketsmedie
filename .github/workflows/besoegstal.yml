@@ -1,0 +1,66 @@
+name: Besøgstal til admin
+
+# Henter besøgstal fra GoatCounter (nøgle: secret GOATCOUNTER_KEY, kun læse-ret)
+# og lægger KUN filen stats/besoeg.json på gh-pages. Intet andet røres eller slettes.
+# Samme concurrency-gruppe som deploy, så de to aldrig skriver til gh-pages samtidig.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # ca. hver 6. time (UTC)
+  workflow_dispatch:
+
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  besoegstal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (script)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src-main
+
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: live-pages
+
+      - name: Hent besøgstal
+        env:
+          GOATCOUNTER_KEY: ${{ secrets.GOATCOUNTER_KEY }}
+        run: python3 src-main/scripts/hent-besoegstal.py live-pages/stats/besoeg.json
+
+      - name: Gem kun stats/besoeg.json på gh-pages
+        working-directory: live-pages
+        run: |
+          set -euo pipefail
+          if [[ ! -f stats/besoeg.json ]]; then
+            echo "Ingen ny besoeg.json. Intet gemt."
+            exit 0
+          fi
+          python3 -c "import json; d=json.load(open('stats/besoeg.json')); assert isinstance(d['total'], int) and isinstance(d['hits'], list)"
+          git add -- stats/besoeg.json
+          if git diff --cached --quiet; then
+            echo "Besøgstal uændret."
+            exit 0
+          fi
+          git -c user.name="Folkets Medie" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Besøgstal: opdater stats/besoeg.json fra GoatCounter"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:gh-pages; then
+              echo "Besøgstal lagt på gh-pages."
+              exit 0
+            fi
+            echo "Push afvist, henter gh-pages igen (forsøg $attempt)."
+            git fetch origin gh-pages
+            git rebase origin/gh-pages
+          done
+          echo "FEJL: kunne ikke pushe besøgstal." >&2
+          exit 1
