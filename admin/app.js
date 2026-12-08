@@ -1435,7 +1435,7 @@
         }
         await FMGit.putBase64(`public/${rel}`, b64, sha, `Billede: ${a.slug}`);
         a.featured_image_local = `/${rel}`;
-        a.featured_image = `https://mattomadsen.github.io/folketsmedie/${rel}`;
+        a.featured_image = `${location.origin}${base}${rel}`;
         a.content = applyFeaturedImageToContent(a.content, featuredPublicSrc(rel), a.title);
         const contentEl = document.getElementById('a-content');
         if (contentEl) contentEl.value = a.content;
