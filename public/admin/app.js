@@ -605,6 +605,36 @@
     });
   }
 
+  const VISITS_WORKER = 'https://fm-besoegstal.spilmester.workers.dev/';
+
+  function periodValue(v) {
+    return typeof v === 'number' && Number.isFinite(v) ? v : null;
+  }
+
+  // Live fra Cloudflare Worker fm-besoegstal, som henter fra GoatCounter (cache 60 s).
+  async function loadVisitsFromWorker() {
+    const res = await fetch(VISITS_WORKER + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('besøg');
+    const json = await res.json();
+    if (!json || typeof json.total !== 'number') throw new Error('besøg');
+    const bySlug = {};
+    for (const hit of Array.isArray(json.hits) ? json.hits : []) {
+      addHit(bySlug, hit.path, hit.count);
+    }
+    const when = formatUpdated(json.fetched);
+    state.visits = {
+      mode: 'live',
+      source: 'worker',
+      total: Number(json.total || 0),
+      today: periodValue(json.today),
+      yesterday: periodValue(json.yesterday),
+      week: periodValue(json.week),
+      month: periodValue(json.month),
+      bySlug,
+      note: when ? 'Live fra GoatCounter, opdateret ' + when + '.' : 'Live fra GoatCounter.',
+    };
+  }
+
   // Besøgstal som GitHub Actions henter fra GoatCounter hver 6. time og lægger på sitet.
   async function loadVisitsFromSite() {
     const url = base.replace(/\/$/, '') + '/stats/besoeg.json?t=' + Date.now();
@@ -664,24 +694,23 @@
 
   async function loadVisits() {
     if (state.demo) return;
-    if (state.gcKey) {
+    const tries = [];
+    if (state.gcKey) tries.push(loadVisitsFromGoatCounter);
+    tries.push(loadVisitsFromWorker, loadVisitsFromSite);
+    for (const load of tries) {
       try {
-        await loadVisitsFromGoatCounter();
+        await load();
         return;
       } catch {
-        /* falder tilbage til tallene på sitet */
+        /* næste kilde */
       }
     }
-    try {
-      await loadVisitsFromSite();
-    } catch {
-      state.visits = {
-        mode: 'example',
-        total: 12480,
-        bySlug: {},
-        note: 'Eksempeltal. Besøgstallene kunne ikke hentes lige nu.',
-      };
-    }
+    state.visits = {
+      mode: 'example',
+      total: 12480,
+      bySlug: {},
+      note: 'Eksempeltal. Besøgstallene kunne ikke hentes lige nu.',
+    };
   }
 
   function mergedArticles() {
@@ -832,6 +861,30 @@
     });
   }
 
+  function visitCard(label, value, live, ex, main) {
+    const known = live && typeof value === 'number';
+    const num = known ? formatCount(value) : live ? '–' : formatCount(exampleCount(label));
+    const tag = live ? '' : ' ' + ex;
+    return (
+      '<div class="visits' + (main ? ' visits-main' : '') + '">' +
+      '<p class="kicker">' + esc(label) + '</p>' +
+      '<p class="visits-num">' + num + tag + '</p>' +
+      '</div>'
+    );
+  }
+
+  function visitsHtml(live, ex) {
+    const v = state.visits;
+    return (
+      '<section class="visits-grid" aria-label="Besøgstal">' +
+      visitCard('I dag', v.today, live, ex, false) +
+      visitCard('I går', v.yesterday, live, ex, false) +
+      visitCard('Denne uge', v.week, live, ex, false) +
+      visitCard('Besøg i alt', v.total, live, ex, true) +
+      '</section>'
+    );
+  }
+
   function shellHtml() {
     const h = HOUSES[state.house];
     const live = state.visits.mode === 'live';
@@ -850,7 +903,7 @@
             <label for="gc-key">Nøgle til besøgstal (valgfri)</label>
             <input id="gc-key" type="password" autocomplete="off" placeholder="Sættes én gang i browseren" value="${esc(state.gcKey)}">
             <button class="btn" id="gc-save" type="button">Hent tal</button>
-            <p class="hint">Ikke nødvendig. Admin henter selv besøgstallene fra sitet.</p>
+            <p class="hint">Ikke nødvendig. Admin henter selv besøgstallene live.</p>
           </div>
         </div>
         <nav class="houses" aria-label="Vælg side">
@@ -858,10 +911,7 @@
           <button type="button" data-house="skandale" class="${state.house === 'skandale' ? 'is-on' : ''}">Politiske skandaler</button>
           <button type="button" data-house="skatte" class="${state.house === 'skatte' ? 'is-on' : ''}">Skattejægeren</button>
         </nav>
-        <section class="visits" aria-label="Besøg i alt">
-          <p class="kicker">Besøg i alt</p>
-          <p class="visits-num">${formatCount(state.visits.total)} ${ex}</p>
-        </section>
+        ${visitsHtml(live, ex)}
         ${note}
         ${installHintHtml()}
         <div id="admin-main"></div>

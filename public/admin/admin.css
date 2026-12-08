@@ -144,6 +144,28 @@ p {
   border-color: var(--accent);
 }
 
+.visits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.visits-grid .visits {
+  margin-top: 0;
+  min-width: 0;
+}
+
+.visits-grid .visits-main {
+  border-left-color: var(--live);
+}
+
+@media (min-width: 720px) {
+  .visits-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .visits {
   margin-top: 14px;
   padding: 14px 16px;
