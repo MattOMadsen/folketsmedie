@@ -1,0 +1,24 @@
+name: tmp-bovaer-billede
+on:
+  push:
+    branches: [artikel/bovaer-aktindsigt]
+    paths: ["tmp-bovaer/**"]
+permissions:
+  contents: write
+jobs:
+  img:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: artikel/bovaer-aktindsigt
+      - name: Afkod billede
+        run: |
+          base64 -d tmp-bovaer/bovaer-aktindsigt.jpg.b64 > public/media/featured/bovaer-aktindsigt.jpg
+          ls -l public/media/featured/bovaer-aktindsigt.jpg
+          git rm -q -r tmp-bovaer
+          git config user.name "Folkets Medie"
+          git config user.email "mattomadsen@proton.me"
+          git add public/media/featured/bovaer-aktindsigt.jpg
+          git commit -m "Featured-billede: Bovaer-aktindsigt (binær)"
+          git push
