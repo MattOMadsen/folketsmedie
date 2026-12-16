@@ -43,6 +43,10 @@ Mål: artikler der lyder som **Folkets Medie** — skarpe, kildenære, fra folke
 - Kritik af: Big Pharma, WHO/EU-agendaer, censur, “settled science”-slogan, statsnære medier.
 - Undgå: personangreb uden belæg, rene påstande uden kilde, copy-paste af hele X-tråde uden bearbejdning.
 
+### Redaktionel linje (Matt, 16. dec. 2026)
+- **Ingen artikler der nedgør Trump.** Skriv ikke artikler, der nedgør Trump eller får danskere til at blive sure på ham. Eksempel: En historie om Trumps udtalelse "vi har Grønland for evigt" fra 16. dec. 2026 blev droppet af den grund.
+- **Dansk vinkel er et plus, ikke et krav.** En historie kan godt være relevant uden dansk vinkel.
+
 ### Fast indledningsmønster (ofte brugt)
 Mange artikler starter i stil med:
 
