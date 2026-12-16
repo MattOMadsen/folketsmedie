@@ -46,6 +46,7 @@ Mål: artikler der lyder som **Folkets Medie** — skarpe, kildenære, fra folke
 ### Redaktionel linje (Matt, 16. dec. 2026)
 - **Ingen artikler der nedgør Trump.** Skriv ikke artikler, der nedgør Trump eller får danskere til at blive sure på ham. Eksempel: En historie om Trumps udtalelse "vi har Grønland for evigt" fra 16. dec. 2026 blev droppet af den grund.
 - **Dansk vinkel er et plus, ikke et krav.** En historie kan godt være relevant uden dansk vinkel.
+- **AI-mærkning.** Alle artikler skrevet med hjælp fra AI slutter med linjen *Skrevet med hjælp fra AI. Researchet, tjekket og redigeret af Folkets Medie.* lige før kildelisten (Matt, 16. dec. 2026).
 
 ### Fast indledningsmønster (ofte brugt)
 Mange artikler starter i stil med:
